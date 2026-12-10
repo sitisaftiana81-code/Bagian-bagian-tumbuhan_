@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Mengenal Bagian-Bagian Tumbuhan - IPAS Kelas IV SD</title>
+    <!-- Menggunakan Google Fonts Fredoka & Nunito yang ramah anak dan mudah dibaca -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN untuk tata letak responsif cepat dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        leaf: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                        },
+                        sun: {
+                            100: '#fef9c3',
+                            400: '#facc15',
+                            500: '#eab308',
+                        },
+                        sky: {
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi CSS untuk animasi ramah anak, gaya tombol 3D, dan mode cetak LKPD */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #dcfce7 50%, #fef9c3 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Tombol 3D Ramah Anak */
+        .btn-kid {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-kid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-kid:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+        }
+        /* Animasi Mengambang & Bergoyang */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.6)); }
+            50% { filter: drop-shadow(0 0 14px rgba(250, 204, 21, 1)); }
+        }
+        @keyframes flowUp {
+            0% { stroke-dashoffset: 40; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .animate-float { animation: float 3.5s ease-in-out infinite; }
+        .animate-sway { transform-origin: bottom center; animation: sway 4s ease-in-out infinite; }
+        .hotspot-plant { cursor: pointer; transition: transform 0.2s, filter 0.2s; }
+        .hotspot-plant:hover { transform: scale(1.04); filter: drop-shadow(0 0 8px #facc15); }
+        .water-flow-line {
+            stroke-dasharray: 8 6;
+            animation: flowUp 1s linear infinite;
+        }
+        /* Scrollbar halus */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #22c55e; border-radius: 10px; }
+
+        /* Pengaturan Cetak Khusus LKPD */
+        @media print {
+            body * { visibility: hidden; }
+            #lkpd-printable, #lkpd-printable * { visibility: visible; }
+            #lkpd-printable {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col">
+
+    <!-- HEADER / TOP BAR PERSISTEN (Tampil saat masuk aplikasi) -->
+    <header id="app-header" class="hidden sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-green-500 shadow-md px-3 py-2 md:px-6">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <!-- Sapaan & Identitas -->
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center font-display font-bold text-xl shadow">
+                    🌱
+                </div>
+                <div>
+                    <p class="text-xs font-bold text-green-700 uppercase tracking-wider">IPAS Kelas IV • Fase B</p>
+                    <p id="header-student-name" class="font-display font-bold text-sm md:text-base text-slate-800">Halo, Penjelajah Cilik!</p>
+                </div>
+            </div>
+
+            <!-- Kontrol Suara & Narasi Global -->
+            <div class="flex items-center gap-1.5 md:gap-2">
+                <button onclick="narrateCurrentPage()" title="Dengarkan Penjelasan Halaman" class="btn-kid bg-sky-500 hover:bg-sky-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs md:text-sm flex items-center gap-1">
+                    <span>🔊</span> <span class="hidden sm:inline">Dengarkan</span>
+                </button>
+                <button onclick="stopSpeech()" title="Hentikan Suara Narasi" class="btn-kid bg-amber-400 hover:bg-amber-500 text-slate-900 px-3 py-1.5 rounded-xl font-bold text-xs md:text-sm flex items-center gap-1">
+                    <span>⏹️</span> <span class="hidden sm:inline">Stop Suara</span>
+                </button>
+                <button onclick="toggleBgm()" id="btn-bgm-toggle" title="Musik Latar" class="btn-kid bg-purple-500 hover:bg-purple-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs md:text-sm flex items-center gap-1">
+                    <span id="bgm-icon">🎵</span> <span class="hidden md:inline" id="bgm-label">Musik: ON</span>
+                </button>
+                <button onclick="toggleSfx()" id="btn-sfx-toggle" title="Efek Suara & Suara" class="btn-kid bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 rounded-xl font-bold text-xs md:text-sm flex items-center gap-1">
+                    <span id="sfx-icon">🔔</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="app-container" class="flex-grow max-w-6xl w-full mx-auto px-3 py-4 md:px-6 md:py-6">
+        <!-- Konten dinamis akan dirender di sini oleh JavaScript -->
+    </main>
+
+    <!-- FOOTER NAVIGASI PERSISTEN (Home, Kembali, Lanjut) -->
+    <footer id="app-footer" class="hidden sticky bottom-0 z-40 bg-white/95 backdrop-blur-md border-t-4 border-sky-400 shadow-lg px-4 py-2.5 no-print">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+            <button onclick="goBack()" id="btn-nav-back" class="btn-kid bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold px-4 py-2 rounded-2xl text-sm md:text-base flex items-center gap-1.5">
+                <span>⬅️</span> Kembali
+            </button>
+
+            <button onclick="navigateTo('menu')" class="btn-kid bg-green-500 hover:bg-green-600 text-white font-display font-bold px-5 py-2 rounded-2xl text-sm md:text-base flex items-center gap-1.5">
+                <span>🏠</span> Menu Utama
+            </button>
+
+            <button onclick="goNext()" id="btn-nav-next" class="btn-kid bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-4 py-2 rounded-2xl text-sm md:text-base flex items-center gap-1.5">
+                Lanjut <span>➡️</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- NOTIFIKASI TOAST / MESSAGE BOX KUSTOM (Pengganti alert()) -->
+    <div id="custom-toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+        <div id="toast-box" class="bg-slate-900 text-white px-6 py-3 rounded-2xl shadow-2xl border-2 border-yellow-400 font-bold text-center flex items-center gap-2 text-sm md:text-base">
+            <span id="toast-icon">💡</span>
+            <span id="toast-message">Pesan notifikasi</span>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================================================
+           1. STATE MANAGEMENT & DATA PEMBELAJARAN IPAS KELAS IV SD
+           ============================================================================ */
+        const state = {
+            currentPage: 'splash', // splash, menu, materi, simulasi, praktikum, game, lkpd, evaluasi, pengembang
+            history: [],
+            studentName: '',
+            bgmEnabled: true,
+            sfxEnabled: true,
+            ttsSupported: 'speechSynthesis' in window,
+            // State Materi
+            activeMateriId: 'akar',
+            // State Simulasi
+            activeSimPart: null,
+            simAnimType: 'none',
+            simMatchScore: 0,
+            simMatchedItems: {},
+            // State Praktikum
+            prakStep: 1,
+            prakColor: '#ef4444', // Merah default
+            prakObs: '',
+            prakConc: '',
+            // State Game
+            activeGame: 'menu', // menu, game1, game2, game3, game4
+            gameScore: 0,
+            gameIndex: 0,
+            game2SelectedLeft: null,
+            game2Matched: [],
+            // State Evaluasi
+            evalStarted: false,
+            evalIndex: 0,
+            evalScore: 0,
+            evalAnswers: [],
+            evalAnsweredCurrent: false,
+            // State LKPD
+            lkpdData: {
+                nama: '',
+                kelas: 'IV (Empat)',
+                tanggal: new Date().toISOString().split('T')[0],
+                keg1: ['', '', '', '', '', ''],
+                keg2: ['', '', '', '', '', ''],
+                keg3: '',
+                keg4: ['', '', '', '', ''],
+                keg5: ''
+            }
+        };
+
+        // Urutan navigasi tombol "Lanjut"
+        const pageSequence = ['menu', 'materi', 'simulasi', 'praktikum', 'game', 'lkpd', 'evaluasi', 'pengembang'];
+
+        // Database Lengkap Bagian-Bagian Tumbuhan
+        const plantPartsData = [
+            {
+                id: 'akar',
+                name: 'Akar',
+                color: '#d97706',
+                bgLight: 'bg-amber-50',
+                borderColor: 'border-amber-400',
+                shortDesc: 'Bagian tumbuhan yang umumnya berada di dalam tanah untuk menyerap air dan mengokohkan tumbuhan.',
+                definition: 'Akar adalah bagian tumbuhan yang biasanya tumbuh ke arah bawah di dalam tanah. Akar memiliki bulu-bulu akar halus untuk memperluas penyerapan.',
+                functions: [
+                    'Menyerap air dan zat hara (mineral) dari dalam tanah.',
+                    'Menopang dan memperkokoh berdirinya tumbuhan agar tidak mudah roboh.',
+                    'Pada beberapa tumbuhan, akar berfungsi menyimpan cadangan makanan (contoh: singkong, wortel, ubi jalar).'
+                ],
+                examples: 'Akar tunggang (mangga, jeruk, jambu) dan Akar serabut (padi, jagung, kelapa, rumput).',
+                narration: 'Bagian pertama adalah Akar. Akar adalah bagian tumbuhan yang berada di dalam tanah. Fungsi akar yaitu menyerap air dan zat hara dari tanah, memperkokoh berdirinya tumbuhan, serta menyimpan cadangan makanan seperti pada singkong dan wortel. Contoh jenis akar adalah akar tunggang pada pohon mangga dan akar serabut pada padi.'
+            },
+            {
+                id: 'batang',
+                name: 'Batang',
+                color: '#16a34a',
+                bgLight: 'bg-green-50',
+                borderColor: 'border-green-400',
+                shortDesc: 'Penopang utama tubuh tumbuhan dan jalur pengangkut air serta makanan ke seluruh bagian tumbuhan.',
+                definition: 'Batang adalah bagian tumbuhan yang berada di atas tanah dan menjadi tempat tumbuhnya cabang, daun, bunga, serta buah.',
+                functions: [
+                    'Mengangkut air dan mineral dari akar menuju ke daun (melalui pembuluh kayu/xilem).',
+                    'Mengedarkan hasil fotosintesis (makanan) dari daun ke seluruh bagian tumbuhan.',
+                    'Menopang daun, bunga, dan buah agar mendapat cahaya matahari.',
+                    'Menyimpan cadangan makanan pada beberapa tumbuhan (contoh: tebu, sagu, kentang).'
+                ],
+                examples: 'Batang berkayu (pohon jati, mangga), batang basah (bayam, kangkung), dan batang rumput (padi, bambu).',
+                narration: 'Bagian kedua adalah Batang. Batang berada di atas tanah sebagai penopang tumbuhan. Batang berfungsi mengangkut air dan zat hara dari akar menuju daun, serta menyalurkan makanan hasil fotosintesis ke seluruh tubuh tumbuhan. Contohnya batang berkayu pada pohon mangga dan batang basah pada bayam.'
+            },
+            {
+                id: 'daun',
+                name: 'Daun',
+                color: '#15803d',
+                bgLight: 'bg-emerald-50',
+                borderColor: 'border-emerald-400',
+                shortDesc: 'Dapur tumbuhan! Tempat membuat makanan sendiri melalui proses fotosintesis.',
+                definition: 'Daun adalah bagian tumbuhan yang tumbuh pada batang atau ranting, umumnya berwarna hijau karena mengandung zat hijau daun (klorofil).',
+                functions: [
+                    'Tempat berlangsungnya proses fotosintesis (pembuatan makanan pada tumbuhan).',
+                    'Tempat terjadinya penguapan air (transpirasi) dan pernapasan tumbuhan melalui mulut daun (stomata).',
+                    'Menghasilkan oksigen yang sangat dibutuhkan manusia dan hewan untuk bernapas.'
+                ],
+                examples: 'Daun menyirip (mangga), daun menjari (singkong, pepaya), daun sejajar (jagung, padi), dan daun melengkung (sirih).',
+                narration: 'Bagian ketiga adalah Daun. Daun sering disebut dapur tumbuhan karena menjadi tempat pembuatan makanan melalui proses fotosintesis dengan bantuan cahaya matahari dan klorofil. Daun juga memiliki mulut daun atau stomata sebagai tempat bernapas dan menguapkan air.'
+            },
+            {
+                id: 'bunga',
+                name: 'Bunga',
+                color: '#ec4899',
+                bgLight: 'bg-pink-50',
+                borderColor: 'border-pink-400',
+                shortDesc: 'Bagian tumbuhan yang indah dan berfungsi sebagai alat perkembangbiakan generatif.',
+                definition: 'Bunga adalah bagian tumbuhan yang memiliki warna-warni indah dan aroma harum untuk menarik perhatian serangga seperti lebah dan kupu-kupu.',
+                functions: [
+                    'Sebagai alat perkembangbiakan tumbuhan secara kawin (generatif).',
+                    'Tempat terjadinya peristiwa penyerbukan (jatuhnya serbuk sari ke kepala putik) dan pembuahan.',
+                    'Memperindah tampilan tumbuhan dan menarik serangga penyerbuk.'
+                ],
+                examples: 'Bunga sepatu, bunga mawar, bunga melati, bunga matahari, dan bunga mangga.',
+                narration: 'Bagian keempat adalah Bunga. Bunga merupakan bagian tumbuhan yang indah dan harum untuk menarik serangga. Fungsi utama bunga adalah sebagai alat perkembangbiakan tumbuhan melalui proses penyerbukan dan pembuahan yang nantinya akan tumbuh menjadi buah dan biji.'
+            },
+            {
+                id: 'buah',
+                name: 'Buah',
+                color: '#f97316',
+                bgLight: 'bg-orange-50',
+                borderColor: 'border-orange-400',
+                shortDesc: 'Pelindung bakal tumbuhan baru (biji) dan tempat menyimpan cadangan makanan yang lezat.',
+                definition: 'Buah adalah bagian tumbuhan yang merupakan perkembangan lebih lanjut dari bakal buah pada bunga setelah mengalami penyerbukan dan pembuahan.',
+                functions: [
+                    'Melindungi biji di dalamnya dari gangguan luar sebelum biji siap tumbuh.',
+                    'Menyimpan cadangan makanan yang bergizi bagi manusia dan hewan.',
+                    'Membantu proses penyebaran biji ketika buah dimakan hewan atau jatuh ke tanah.'
+                ],
+                examples: 'Buah mangga, apel, jeruk, pepaya, semangka, dan tomat.',
+                narration: 'Bagian kelima adalah Buah. Buah terbentuk dari bunga yang telah mengalami penyerbukan. Fungsi buah adalah melindungi biji yang ada di dalamnya serta menyimpan cadangan makanan yang segar dan bergizi untuk kita makan.'
+            },
+            {
+                id: 'biji',
+                name: 'Biji',
+                color: '#854d0e',
+                bgLight: 'bg-yellow-50',
+                borderColor: 'border-yellow-500',
+                shortDesc: 'Calon tumbuhan baru yang akan tumbuh menjadi kecambah jika ditanam di tempat yang sesuai.',
+                definition: 'Biji adalah bagian tumbuhan yang berada di dalam buah dan merupakan hasil pembuahan antara serbuk sari dan sel telur pada bunga.',
+                functions: [
+                    'Sebagai calon individu atau tumbuhan baru.',
+                    'Menyimpan cadangan makanan awal bagi kecambah saat mulai tumbuh.',
+                    'Jika jatuh atau ditanam di tanah yang subur, lembap, dan cukup cahaya, biji akan berkecambah menjadi tumbuhan baru.'
+                ],
+                examples: 'Biji berkeping satu/monokotil (jagung, padi) dan biji berkeping dua/dikotil (kacang tanah, mangga, kacang hijau).',
+                narration: 'Bagian keenam adalah Biji. Biji biasanya terlindungi di dalam buah. Fungsi biji adalah sebagai calon tumbuhan baru. Jika biji ditanam di tanah yang lembap dan subur, biji akan berkecambah dan tumbuh menjadi tumbuhan baru yang besar.'
+            }
+        ];
+
+        // 15 Soal Evaluasi (10 Pilihan Ganda + 5 Benar/Salah)
+        const evaluationQuestions = [
+            // 10 Pilihan Ganda
+            {
+                type: 'pg',
+                q: 'Bagian tumbuhan yang berada di dalam tanah dan berfungsi menyerap air serta zat hara adalah ....',
+                options: ['Batang', 'Akar', 'Daun', 'Bunga'],
+                answer: 1,
+                explanation: 'Akar tumbuh di dalam tanah dan memiliki bulu-bulu akar untuk menyerap air dan mineral.'
+            },
+            {
+                type: 'pg',
+                q: 'Proses pembuatan makanan pada tumbuhan hijau dengan bantuan cahaya matahari disebut ....',
+                options: ['Penyerbukan', 'Pernapasan', 'Fotosintesis', 'Penguapan'],
+                answer: 2,
+                explanation: 'Fotosintesis adalah proses memasak makanan di daun menggunakan air, karbon dioksida, dan cahaya matahari.'
+            },
+            {
+                type: 'pg',
+                q: 'Bagian tumbuhan yang berfungsi mengangkut air dari akar menuju ke daun adalah ....',
+                options: ['Bunga', 'Buah', 'Biji', 'Batang'],
+                answer: 3,
+                explanation: 'Batang berperan seperti pipa saluran yang mengangkut air dari akar ke daun.'
+            },
+            {
+                type: 'pg',
+                q: 'Tumbuhan berikut ini yang menyimpan cadangan makanannya pada bagian akar adalah ....',
+                options: ['Singkong dan wortel', 'Tebu dan sagu', 'Mangga dan apel', 'Bayam dan kangkung'],
+                answer: 0,
+                explanation: 'Singkong dan wortel menyimpan cadangan makanan di dalam akar sehingga akarnya membesar (umbi akar).'
+            },
+            {
+                type: 'pg',
+                q: 'Bagian tumbuhan yang memiliki warna indah dan aroma harum untuk menarik serangga agar membantu penyerbukan adalah ....',
+                options: ['Akar', 'Batang', 'Bunga', 'Biji'],
+                answer: 2,
+                explanation: 'Bunga memiliki mahkota berwarna cerah dan nektar untuk menarik lebah dan kupu-kupu.'
+            },
+            {
+                type: 'pg',
+                q: 'Zat hijau daun yang sangat penting dalam proses fotosintesis disebut ....',
+                options: ['Stomata', 'Klorofil', 'Xilem', 'Nektar'],
+                answer: 1,
+                explanation: 'Klorofil adalah zat hijau daun yang menangkap energi cahaya matahari untuk fotosintesis.'
+            },
+            {
+                type: 'pg',
+                q: 'Fungsi utama daging buah bagi tumbuhan adalah ....',
+                options: ['Menyerap air tanah', 'Melindungi biji di dalamnya', 'Menyerap sinar matahari', 'Menopang pohon agar tegak'],
+                answer: 1,
+                explanation: 'Buah membungkus dan melindungi biji sebagai calon tumbuhan baru hingga siap tumbuh.'
+            },
+            {
+                type: 'pg',
+                q: 'Jika biji kacang hijau ditanam di kapas yang basah dan cukup udara, maka biji tersebut akan ....',
+                options: ['Membusuk selamanya', 'Berubah menjadi batu', 'Tumbuh berkecambah menjadi tumbuhan baru', 'Menghilang'],
+                answer: 2,
+                explanation: 'Biji adalah calon tumbuhan baru yang akan berkecambah jika mendapatkan air, udara, dan suhu yang sesuai.'
+            },
+            {
+                type: 'pg',
+                q: 'Pada percobaan batang seledri yang dimasukkan ke dalam air berwarna merah, daun seledri berubah kemerahan. Hal ini membuktikan fungsi ....',
+                options: ['Daun menyerap warna dari udara', 'Batang mengangkut air dari bawah ke daun', 'Bunga menghasilkan warna merah', 'Akar tidak membutuhkan air'],
+                answer: 1,
+                explanation: 'Air berwarna naik melalui pembuluh di dalam batang menuju ke seluruh bagian daun seledri.'
+            },
+            {
+                type: 'pg',
+                q: 'Pohon mangga dan pohon jambu memiliki akar utama yang besar dan menghujam kuat ke tanah. Jenis akar tersebut adalah ....',
+                options: ['Akar serabut', 'Akar gantung', 'Akar tunggang', 'Akar napas'],
+                answer: 2,
+                explanation: 'Tumbuhan dikotil seperti mangga dan jambu memiliki akar tunggang yang kokoh.'
+            },
+            // 5 Soal Benar / Salah
+            {
+                type: 'bs',
+                q: 'Pernyataan: Semua tumbuhan memiliki akar yang tumbuh di atas permukaan tanah.',
+                options: ['BENAR', 'SALAH'],
+                answer: 1,
+                explanation: 'SALAH. Umumnya akar tumbuhan berada di dalam tanah untuk menyerap air dan memperkokoh tumbuhan.'
+            },
+            {
+                type: 'bs',
+                q: 'Pernyataan: Daun menghasilkan gas oksigen saat melakukan fotosintesis pada siang hari.',
+                options: ['BENAR', 'SALAH'],
+                answer: 0,
+                explanation: 'BENAR. Proses fotosintesis menghasilkan karbohidrat (makanan tumbuhan) dan gas oksigen yang menyegarkan udara.'
+            },
+            {
+                type: 'bs',
+                q: 'Pernyataan: Bunga merupakan alat perkembangbiakan pada tumbuhan.',
+                options: ['BENAR', 'SALAH'],
+                answer: 0,
+                explanation: 'BENAR. Pada bunga terdapat putik dan benang sari yang berperan dalam perkembangbiakan tumbuhan.'
+            },
+            {
+                type: 'bs',
+                q: 'Pernyataan: Biji tidak dapat tumbuh menjadi tumbuhan baru meskipun ditanam di tanah yang subur.',
+                options: ['BENAR', 'SALAH'],
+                answer: 1,
+                explanation: 'SALAH. Biji adalah calon tumbuhan baru yang akan tumbuh subur jika ditanam di tanah yang sesuai.'
+            },
+            {
+                type: 'bs',
+                q: 'Pernyataan: Batang berfungsi menyalurkan hasil fotosintesis dari daun ke seluruh bagian tumbuhan.',
+                options: ['BENAR', 'SALAH'],
+                answer: 0,
+                explanation: 'BENAR. Batang mendistribusikan air dari akar ke daun sekaligus makanan dari daun ke seluruh bagian tubuh tumbuhan.'
+            }
+        ];
+
+        /* ============================================================================
+           2. SISTEM AUDIO CERIA (WEB AUDIO API) & NARASI BAHASA INDONESIA (TTS)
+           ============================================================================ */
+        let audioCtx = null;
+        let bgmInterval = null;
+        let bgmStep = 0;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) {
+                    audioCtx = new AudioContext();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // Efek suara sintetis tanpa file eksternal (selalu berjalan offline)
+        function playSound(type) {
+            if (!state.sfxEnabled) return;
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'correct') {
+                    // Melodi naik ceria (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        g.gain.setValueAtTime(0.18, now + idx * 0.08);
+                        g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.25);
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.start(now + idx * 0.08);
+                        o.stop(now + idx * 0.08 + 0.25);
+                    });
+                } else if (type === 'wrong') {
+                    // Nada lembut penyemangat (tidak mengagetkan anak)
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(260, now);
+                    osc.frequency.linearRampToValueAtTime(190, now + 0.28);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                }
+            } catch (e) {
+                console.warn('Audio efek dilewati:', e);
+            }
+        }
+
+        // Musik Latar Ceria Anak (Melodi Pentatonik Lembut)
+        function startBgm() {
+            if (bgmInterval) clearInterval(bgmInterval);
+            if (!state.bgmEnabled) return;
+            const melody = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 523.25, 392.00, 440.00, 523.25, 587.33, 659.25, 523.25, 0, 523.25, 0];
+            bgmInterval = setInterval(() => {
+                if (!state.bgmEnabled || state.currentPage === 'splash') return;
+                // Pelankan BGM saat sedang ada narasi suara
+                if (window.speechSynthesis && window.speechSynthesis.speaking) return;
+                try {
+                    initAudioContext();
+                    if (!audioCtx) return;
+                    const freq = melody[bgmStep % melody.length];
+                    bgmStep++;
+                    if (freq > 0) {
+                        const now = audioCtx.currentTime;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.035, now); // Volume latar lembut
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.38);
+                    }
+                } catch (e) {}
+            }, 420);
+        }
+
+        function toggleBgm() {
+            playSound('click');
+            state.bgmEnabled = !state.bgmEnabled;
+            document.getElementById('bgm-icon').textContent = state.bgmEnabled ? '🎵' : '🔇';
+            const lbl = document.getElementById('bgm-label');
+            if (lbl) lbl.textContent = state.bgmEnabled ? 'Musik: ON' : 'Musik: OFF';
+            if (state.bgmEnabled) startBgm();
+            showToast(state.bgmEnabled ? 'Musik latar diaktifkan' : 'Musik latar dimatikan', '🎵');
+        }
+
+        function toggleSfx() {
+            state.sfxEnabled = !state.sfxEnabled;
+            if (state.sfxEnabled) playSound('click');
+            else stopSpeech();
+            document.getElementById('sfx-icon').textContent = state.sfxEnabled ? '🔔' : '🔕';
+            showToast(state.sfxEnabled ? 'Suara & narasi aktif' : 'Suara & narasi dibisukan', '🔊');
+        }
+
+        // Narasi Text-to-Speech Bahasa Indonesia (id-ID) dengan Fallback Aman
+        function speakIndonesian(text) {
+            if (!state.sfxEnabled) return;
+            stopSpeech();
+            if (!state.ttsSupported) {
+                showToast('Perangkat tidak mendukung suara otomatis, silakan baca teks di layar.', '📖');
+                return;
+            }
+            try {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'id-ID';
+                utterance.rate = 0.95; // Kecepatan ramah anak SD
+                utterance.pitch = 1.08; // Nada ceria
+
+                // Cari suara Bahasa Indonesia jika tersedia di browser
+                const voices = window.speechSynthesis.getVoices();
+                const idVoice = voices.find(v => v.lang.includes('id') || v.lang.includes('ID'));
+                if (idVoice) utterance.voice = idVoice;
+
+                window.speechSynthesis.speak(utterance);
+            } catch (err) {
+                console.warn('TTS Fallback aktif:', err);
+            }
+        }
+
+        function stopSpeech() {
+            if (state.ttsSupported && window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        // Memuat daftar suara saat siap
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => {
+                window.speechSynthesis.getVoices();
+            };
+        }
+
+        // Narasi otomatis sesuai halaman aktif
+        function narrateCurrentPage() {
+            playSound('click');
+            const name = state.studentName || 'Anak Hebat';
+            const narrations = {
+                splash: 'Selamat datang di Petualangan Mengenal Bagian-Bagian Tumbuhan! Masukkan namamu lalu tekan tombol Mulai Belajar.',
+                menu: `Halo ${name}! Pilih salah satu petualangan belajar di menu utama: Materi, Simulasi, Praktikum, Game Edukasi, LKPD, Evaluasi, atau Profil Pengembang.`,
+                materi: 'Ini adalah menu Materi. Klik salah satu kartu bagian tumbuhan seperti akar, batang, daun, bunga, buah, atau biji, lalu tekan tombol dengarkan untuk penjelasan lengkap.',
+                simulasi: 'Selamat datang di laboratorium Simulasi Tumbuhan! Klik bagian pada gambar tumbuhan atau pilih tombol animasi untuk melihat cara kerja tumbuhan.',
+                praktikum: 'Ayo lakukan praktikum mengamati perjalanan air pada tumbuhan menggunakan batang seledri dan pewarna makanan. Lakukan dengan pendampingan Bapak atau Ibu Guru ya!',
+                game: 'Waktunya bermain sambil belajar! Pilih salah satu dari empat permainan seru untuk menguji pengetahuanmu tentang tumbuhan.',
+                lkpd: 'Ini adalah Lembar Kerja Peserta Didik digital. Isilah hasil pengamatan dan jawabanmu dengan teliti, lalu simpan atau cetak hasilnya.',
+                evaluasi: 'Selamat mengerjakan Evaluasi! Jawablah 15 pertanyaan dengan teliti untuk melihat nilai belajarmu.',
+                pengembang: 'Media pembelajaran interaktif ini dikembangkan oleh Ibu Siti Saftiana, S.H., Guru SD Negeri Way Kalam.'
+            };
+            speakIndonesian(narrations[state.currentPage] || narrations.menu);
+        }
+
+        /* ============================================================================
+           3. NOTIFIKASI & NAVIGASI HALAMAN
+           ============================================================================ */
+        let toastTimeout = null;
+        function showToast(msg, icon = '✨') {
+            const toast = document.getElementById('custom-toast');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        function navigateTo(page, addToHistory = true) {
+            playSound('click');
+            stopSpeech(); // Hentikan suara agar tidak bertumpuk antar halaman
+
+            if (addToHistory && state.currentPage !== page) {
+                state.history.push(state.currentPage);
+            }
+            state.currentPage = page;
+
+            // Tampilkan / sembunyikan Header & Footer
+            const header = document.getElementById('app-header');
+            const footer = document.getElementById('app-footer');
+            if (page === 'splash') {
+                header.classList.add('hidden');
+                footer.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+                footer.classList.remove('hidden');
+                const displayNama = state.studentName ? `Halo, ${state.studentName}!` : 'Halo, Penjelajah Cilik!';
+                document.getElementById('header-student-name').textContent = displayNama;
+            }
+
+            renderPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBack() {
+            if (state.history.length > 0) {
+                const prev = state.history.pop();
+                navigateTo(prev, false);
+            } else {
+                navigateTo('menu', false);
+            }
+        }
+
+        function goNext() {
+            const idx = pageSequence.indexOf(state.currentPage);
+            if (idx !== -1 && idx < pageSequence.length - 1) {
+                navigateTo(pageSequence[idx + 1]);
+            } else {
+                navigateTo('menu');
+            }
+        }
+
+        /* ============================================================================
+           4. ASET ILUSTRASI SVG INTERAKTIF (RAMAH ANAK & VEKTOR TAJAM)
+           ============================================================================ */
+        function getFullPlantSVG(interactive = false) {
+            const hoverClass = interactive ? 'hotspot-plant' : '';
+            return `
+            <svg viewBox="0 0 420 500" class="w-full max-w-sm mx-auto drop-shadow-lg select-none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Langit & Matahari -->
+                <circle cx="360" cy="60" r="34" fill="#facc15" class="animate-pulse"/>
+                <circle cx="360" cy="60" r="44" fill="#fef08a" opacity="0.45"/>
+                <!-- Tanah -->
+                <path d="M20 355 Q210 340 400 355 L400 485 Q210 495 20 485 Z" fill="#92400e"/>
+                <path d="M20 355 Q210 340 400 355 L400 375 Q210 362 20 375 Z" fill="#65a30d"/>
+                
+                <!-- 1. AKAR (Bisa diklik) -->
+                <g onclick="${interactive ? "selectSimPart('akar')" : ''}" class="${hoverClass}">
+                    <path d="M210 355 C210 390, 205 430, 210 470" stroke="#f59e0b" stroke-width="10" stroke-linecap="round" fill="none"/>
+                    <path d="M208 375 C180 395, 150 415, 125 445" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <path d="M212 385 C245 405, 275 425, 300 455" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <path d="M170 405 C155 425, 150 445, 145 465" stroke="#fcd34d" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <path d="M250 412 C265 432, 270 450, 275 468" stroke="#fcd34d" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    <path d="M210 420 C195 440, 185 458, 178 475" stroke="#fcd34d" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    ${interactive ? `<rect x="155" y="425" width="110" height="24" rx="12" fill="#78350f" opacity="0.85"/><text x="210" y="441" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="bold">1. AKAR</text>` : ''}
+                </g>
+
+                <!-- 2. BATANG (Bisa diklik) -->
+                <g onclick="${interactive ? "selectSimPart('batang')" : ''}" class="${hoverClass}">
+                    <path d="M202 358 L204 140 Q210 130 216 140 L218 358 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+                    <!-- Cabang Kiri & Kanan -->
+                    <path d="M205 265 Q165 245 135 225" stroke="#16a34a" stroke-width="9" stroke-linecap="round" fill="none"/>
+                    <path d="M215 235 Q255 215 285 195" stroke="#16a34a" stroke-width="9" stroke-linecap="round" fill="none"/>
+                    <path d="M206 185 Q175 160 155 135" stroke="#16a34a" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    ${interactive && state.simAnimType === 'air' ? `
+                        <line x1="210" y1="440" x2="210" y2="150" stroke="#38bdf8" stroke-width="5" class="water-flow-line"/>
+                        <line x1="210" y1="265" x2="135" y2="225" stroke="#38bdf8" stroke-width="4" class="water-flow-line"/>
+                        <line x1="210" y1="235" x2="285" y2="195" stroke="#38bdf8" stroke-width="4" class="water-flow-line"/>
+                    ` : ''}
+                    ${interactive ? `<rect x="172" y="285" width="76" height="22" rx="11" fill="#14532d" opacity="0.85"/><text x="210" y="300" text-anchor="middle" fill="#dcfce7" font-size="11" font-weight="bold">2. BATANG</text>` : ''}
+                </g>
+
+                <!-- 3. DAUN (Bisa diklik) -->
+                <g onclick="${interactive ? "selectSimPart('daun')" : ''}" class="${hoverClass}">
+                    <!-- Daun Kiri Bawah -->
+                    <path d="M138 225 C95 200, 65 220, 60 245 C90 255, 120 245, 138 225 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                    <path d="M136 226 L75 241" stroke="#bbf7d0" stroke-width="2"/>
+                    <!-- Daun Kanan Bawah -->
+                    <path d="M282 195 C325 170, 355 190, 360 215 C330 225, 300 215, 282 195 Z" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                    <path d="M284 196 L345 211" stroke="#bbf7d0" stroke-width="2"/>
+                    <!-- Daun Atas -->
+                    <path d="M206 165 C165 145, 140 165, 135 185 C165 192, 190 182, 206 165 Z" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+                    ${interactive && state.simAnimType === 'fotosintesis' ? `
+                        <line x1="330" y1="85" x2="295" y2="180" stroke="#facc15" stroke-width="4" stroke-dasharray="6 4"/>
+                        <circle cx="300" cy="195" r="18" fill="#fef08a" opacity="0.7" class="animate-ping"/>
+                        <text x="315" y="155" fill="#ca8a04" font-size="13" font-weight="bold">☀️ Cahaya + CO₂ ➔ O₂</text>
+                    ` : ''}
+                    ${interactive ? `<rect x="52" y="252" width="76" height="22" rx="11" fill="#15803d" opacity="0.9"/><text x="90" y="267" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">3. DAUN</text>` : ''}
+                </g>
+
+                <!-- 4. BUNGA (Bisa diklik) -->
+                <g onclick="${interactive ? "selectSimPart('bunga')" : ''}" class="${hoverClass}">
+                    <g transform="translate(150, 122)">
+                        <circle cx="0" cy="-18" r="13" fill="#f472b6"/>
+                        <circle cx="17" cy="-6" r="13" fill="#f472b6"/>
+                        <circle cx="11" cy="15" r="13" fill="#f472b6"/>
+                        <circle cx="-11" cy="15" r="13" fill="#f472b6"/>
+                        <circle cx="-17" cy="-6" r="13" fill="#f472b6"/>
+                        <circle cx="0" cy="0" r="11" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+                    </g>
+                    ${interactive && state.simAnimType === 'penyerbukan' ? `
+                        <text x="115" y="88" font-size="22" class="animate-bounce">🐝</text>
+                        <text x="85" y="72" fill="#be185d" font-size="12" font-weight="bold">Penyerbukan!</text>
+                    ` : ''}
+                    ${interactive ? `<rect x="108" y="150" width="82" height="22" rx="11" fill="#be185d" opacity="0.9"/><text x="149" y="165" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">4. BUNGA</text>` : ''}
+                </g>
+
+                <!-- 5 & 6. BUAH & BIJI DI DALAMNYA (Bisa diklik) -->
+                <g onclick="${interactive ? "selectSimPart('buah')" : ''}" class="${hoverClass}">
+                    <!-- Buah Jeruk/Apel Utuh -->
+                    <circle cx="268" cy="138" r="28" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
+                    <path d="M268 110 Q275 100 284 106" stroke="#15803d" stroke-width="4" fill="none"/>
+                    ${interactive ? `<rect x="232" y="95" width="76" height="22" rx="11" fill="#c2410c" opacity="0.9"/><text x="270" y="110" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">5. BUAH</text>` : ''}
+                </g>
+
+                <!-- 6. BIJI (Terlihat jelas di dalam belahan buah di sisi kanan atas) -->
+                <g onclick="${interactive ? "selectSimPart('biji')" : ''}" class="${hoverClass}">
+                    <circle cx="332" cy="145" r="24" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+                    <!-- 3 Biji di dalam buah -->
+                    <ellipse cx="326" cy="142" rx="4" ry="6" fill="#78350f"/>
+                    <ellipse cx="338" cy="142" rx="4" ry="6" fill="#78350f"/>
+                    <ellipse cx="332" cy="153" rx="4" ry="6" fill="#78350f"/>
+                    ${interactive ? `<rect x="300" y="172" width="68" height="22" rx="11" fill="#78350f" opacity="0.95"/><text x="334" y="187" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="bold">6. BIJI</text>` : ''}
+                </g>
+            </svg>`;
+        }
+
+        function getPartIllustrationSVG(partId) {
+            const svgs = {
+                akar: `<svg viewBox="0 0 200 160" class="w-40 h-32 mx-auto"><rect x="10" y="45" width="180" height="105" rx="15" fill="#92400e"/><rect x="10" y="40" width="180" height="16" rx="8" fill="#65a30d"/><path d="M100 20 L100 45" stroke="#16a34a" stroke-width="12" stroke-linecap="round"/><path d="M100 45 C100 80, 98 115, 100 140" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M98 65 C75 85, 55 100, 40 125" stroke="#fcd34d" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M102 70 C125 90, 145 105, 160 130" stroke="#fcd34d" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`,
+                batang: `<svg viewBox="0 0 200 160" class="w-40 h-32 mx-auto"><rect x="82" y="15" width="36" height="130" rx="8" fill="#16a34a" stroke="#14532d" stroke-width="3"/><path d="M82 65 L40 40" stroke="#16a34a" stroke-width="12" stroke-linecap="round"/><path d="M118 90 L160 65" stroke="#16a34a" stroke-width="12" stroke-linecap="round"/><path d="M94 130 L94 35" stroke="#7dd3fc" stroke-width="4" stroke-dasharray="6 4"/><path d="M106 35 L106 130" stroke="#fde047" stroke-width="4" stroke-dasharray="6 4"/></svg>`,
+                daun: `<svg viewBox="0 0 200 160" class="w-40 h-32 mx-auto"><path d="M35 125 C45 45, 125 25, 165 35 C155 95, 115 135, 35 125 Z" fill="#22c55e" stroke="#15803d" stroke-width="4"/><path d="M35 125 L155 42" stroke="#dcfce7" stroke-width="4" stroke-linecap="round"/><path d="M75 95 L65 65 M105 76 L95 48 M90 86 L120 96 M120 66 L142 74" stroke="#dcfce7" stroke-width="3" stroke-linecap="round"/></svg>`,
+                bunga: `<svg viewBox="0 0 200 160" class="w-40 h-32 mx-auto"><path d="M100 95 L100 150" stroke="#16a34a" stroke-width="8" stroke-linecap="round"/><g transform="translate(100, 75)"><circle cx="0" cy="-30" r="22" fill="#f472b6"/><circle cx="28" cy="-10" r="22" fill="#ec4899"/><circle cx="18" cy="24" r="22" fill="#f472b6"/><circle cx="-18" cy="24" r="22" fill="#ec4899"/><circle cx="-28" cy="-10" r="22" fill="#f472b6"/><circle cx="0" cy="0" r="18" fill="#facc15" stroke="#ca8a04" stroke-width="3"/></g></svg>`,
+                buah: `<svg viewBox="0 0 200 160" class="w-40 h-32 mx-auto"><circle cx="100" cy="88" r="52" fill="#fb923c" stroke="#c2410c" stroke-width="4"/><path d="M100 36 Q105 18 118 22" stroke="#78350f" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M102 32 C122 18, 142 26, 136 38 C122 42, 110 38, 102 32 Z" fill="#22c55e"/><circle cx="82" cy="72" r="8" fill="#fed7aa" opacity="0.6"/></svg>`,
+                biji: `<svg viewBox="0 0 200 160" class="w-40 h-32 mx-auto"><ellipse cx="70" cy="85" rx="24" ry="34" transform="rotate(-15 70 85)" fill="#a16207" stroke="#713f12" stroke-width="4"/><ellipse cx="130" cy="85" rx="24" ry="34" transform="rotate(15 130 85)" fill="#ca8a04" stroke="#713f12" stroke-width="4"/><path d="M130 52 Q135 28 152 24" stroke="#22c55e" stroke-width="6" stroke-linecap="round" fill="none"/><ellipse cx="155" cy="24" rx="10" ry="5" fill="#4ade80"/></svg>`
+            };
+            return svgs[partId] || '';
+        }
+
+        /* ============================================================================
+           5. RENDER HALAMAN UTAMA (SPLASH, MENU, MATERI, SIMULASI, PRAKTIKUM, GAME, LKPD, EVALUASI, PENGEMBANG)
+           ============================================================================ */
+        function renderPage() {
+            const container = document.getElementById('app-container');
+            switch (state.currentPage) {
+                case 'splash': container.innerHTML = renderSplash(); break;
+                case 'menu': container.innerHTML = renderMainMenu(); break;
+                case 'materi': container.innerHTML = renderMateri(); break;
+                case 'simulasi': container.innerHTML = renderSimulasi(); break;
+                case 'praktikum': container.innerHTML = renderPraktikum(); break;
+                case 'game': container.innerHTML = renderGame(); break;
+                case 'lkpd': container.innerHTML = renderLKPD(); break;
+                case 'evaluasi': container.innerHTML = renderEvaluasi(); break;
+                case 'pengembang': container.innerHTML = renderPengembang(); break;
+            }
+        }
+
+        // --- HALAMAN 1: HALAMAN PEMBUKA (SPLASH SCREEN) ---
+        function renderSplash() {
+            return `
+            <div class="min-h-[88vh] flex flex-col items-center justify-center text-center py-4">
+                <div class="bg-white/95 backdrop-blur-md rounded-3xl border-4 border-green-500 shadow-2xl p-6 md:p-10 max-w-4xl w-full relative overflow-hidden">
+                    <!-- Badge Identitas Sekolah -->
+                    <div class="inline-flex items-center gap-2 bg-yellow-100 border-2 border-yellow-400 text-yellow-900 font-bold px-4 py-1.5 rounded-full text-xs md:text-sm mb-4">
+                        <span>🏫</span> SD Negeri Way Kalam • IPAS Kelas IV (Fase B)
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <!-- Kolom Ilustrasi Tumbuhan & Karakter Anak -->
+                        <div class="md:col-span-5 flex flex-col items-center">
+                            <div class="animate-float w-56 md:w-64">
+                                ${getFullPlantSVG(false)}
+                            </div>
+                            <div class="mt-2 bg-sky-100 border-2 border-sky-300 rounded-2xl px-4 py-2 text-xs md:text-sm font-bold text-sky-900 flex items-center gap-2">
+                                <span class="text-2xl">👧🏽🧒🏻</span>
+                                <span>"Ayo jelajahi keajaiban tumbuhan bersama!"</span>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Judul, Input Nama & Tombol Mulai -->
+                        <div class="md:col-span-7 text-center md:text-left space-y-4">
+                            <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-green-700 leading-tight drop-shadow-sm">
+                                PETUALANGAN MENGENAL BAGIAN-BAGIAN TUMBUHAN
+                            </h1>
+                            <p class="text-base md:text-xl font-bold text-sky-600">
+                                ✨ Belajar IPAS Menjadi Seru dan Menyenangkan ✨
+                            </p>
+
+                            <!-- Input Nama Siswa -->
+                            <div class="bg-green-50 border-2 border-green-300 p-4 rounded-2xl space-y-2">
+                                <label for="input-student-name" class="block font-display font-bold text-green-900 text-sm md:text-base">
+                                    ✏️ Siapa nama lengkapmu, Penjelajah Cilik?
+                                </label>
+                                <input type="text" id="input-student-name" value="${state.studentName}" 
+                                    placeholder="Ketik namamu di sini..." 
+                                    class="w-full px-4 py-3 rounded-xl border-2 border-green-400 focus:border-sky-500 focus:outline-none font-bold text-slate-800 text-base bg-white shadow-inner">
+                            </div>
+
+                            <!-- Tombol Aksi Pembuka -->
+                            <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                                <button onclick="startLearning()" class="btn-kid w-full sm:w-auto flex-grow bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-display font-bold text-xl md:text-2xl px-8 py-4 rounded-2xl flex items-center justify-center gap-3">
+                                    <span>🚀</span> MULAI BELAJAR
+                                </button>
+
+                                <button onclick="narrateSplash()" class="btn-kid w-full sm:w-auto bg-sky-500 hover:bg-sky-600 text-white font-bold px-5 py-4 rounded-2xl flex items-center justify-center gap-2 text-base">
+                                    <span>🔊</span> Suara Sambutan
+                                </button>
+                            </div>
+
+                            <!-- Pengaturan Audio Cepat di Halaman Pembuka -->
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2 text-xs md:text-sm font-bold text-slate-600">
+                                <button onclick="toggleSplashAudio()" id="splash-audio-btn" class="bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-900 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                                    <span>${state.bgmEnabled ? '🎵 Musik & Suara: AKTIF' : '🔇 Musik & Suara: NONAKTIF'}</span>
+                                </button>
+                                <span>👩‍🏫 Pengembang: Siti Saftiana, S.H.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function toggleSplashAudio() {
+            state.bgmEnabled = !state.bgmEnabled;
+            state.sfxEnabled = state.bgmEnabled;
+            if (state.bgmEnabled) {
+                playSound('click');
+            } else {
+                stopSpeech();
+            }
+            renderPage();
+        }
+
+        function narrateSplash() {
+            initAudioContext();
+            playSound('click');
+            speakIndonesian('Halo anak-anak hebat kelas empat! Selamat datang di media pembelajaran interaktif Petualangan Mengenal Bagian-Bagian Tumbuhan. Belajar IPAS menjadi seru dan menyenangkan! Silakan ketik namamu lalu tekan tombol Mulai Belajar.');
+        }
+
+        function startLearning() {
+            const inputEl = document.getElementById('input-student-name');
+            const nameVal = inputEl ? inputEl.value.trim() : '';
+            state.studentName = nameVal || 'Siswa Hebat';
+            state.lkpdData.nama = state.studentName;
+            initAudioContext();
+            playSound('correct');
+            startBgm();
+            navigateTo('menu');
+            setTimeout(() => {
+                speakIndonesian(`Halo ${state.studentName}! Selamat datang di Menu Utama. Silakan pilih kegiatan belajar yang kamu inginkan!`);
+            }, 400);
+        }
+
+        // --- HALAMAN 2: MENU UTAMA (7 MENU INTERAKTIF) ---
+        function renderMainMenu() {
+            const menus = [
+                { id: 'materi', title: '1. MATERI', desc: 'Kenali 6 bagian utama tumbuhan & fungsinya', icon: '📚', color: 'from-green-400 to-emerald-600', border: 'border-green-700' },
+                { id: 'simulasi', title: '2. SIMULASI', desc: 'Klik bagian tumbuhan & lihat animasi kerjanya', icon: '🔬', color: 'from-sky-400 to-blue-600', border: 'border-blue-700' },
+                { id: 'praktikum', title: '3. PRAKTIKUM', desc: 'Percobaan perjalanan air pada batang seledri', icon: '🧪', color: 'from-teal-400 to-cyan-600', border: 'border-cyan-700' },
+                { id: 'game', title: '4. GAME EDUKASI', desc: '4 permainan seru asah otak tentang tumbuhan', icon: '🎮', color: 'from-amber-400 to-orange-500', border: 'border-orange-700' },
+                { id: 'lkpd', title: '5. LKPD', desc: 'Lembar Kerja Peserta Didik digital & cetak', icon: '📝', color: 'from-purple-400 to-indigo-600', border: 'border-indigo-700' },
+                { id: 'evaluasi', title: '6. EVALUASI', desc: 'Kuis 15 soal lengkap dengan skor otomatis', icon: '🏆', color: 'from-rose-400 to-pink-600', border: 'border-pink-700' },
+                { id: 'pengembang', title: '7. PENGEMBANG', desc: 'Profil guru & informasi media pembelajaran', icon: '👩‍🏫', color: 'from-lime-500 to-green-600', border: 'border-green-800' }
+            ];
+
+            return `
+            <div class="space-y-6">
+                <!-- Banner Selamat Datang -->
+                <div class="bg-white rounded-3xl border-4 border-yellow-400 p-5 md:p-6 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="text-5xl animate-bounce">🌻</div>
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-display font-bold text-green-700">
+                                Peta Petualangan Belajar
+                            </h2>
+                            <p class="text-slate-600 font-semibold text-sm md:text-base">
+                                Halo <span class="text-sky-600 font-extrabold">${state.studentName}</span>! Klik salah satu tombol di bawah ini untuk memulai petualanganmu.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="narrateCurrentPage()" class="btn-kid bg-sky-500 hover:bg-sky-600 text-white font-bold px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 shrink-0">
+                        <span>🔊</span> Dengarkan Petunjuk
+                    </button>
+                </div>
+
+                <!-- Grid 7 Menu Utama -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+                    ${menus.map(m => `
+                        <button onclick="navigateTo('${m.id}')" class="btn-kid bg-gradient-to-br ${m.color} text-white rounded-3xl p-5 text-left border-b-4 ${m.border} flex items-center gap-4 group">
+                            <div class="w-16 h-16 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center text-4xl shrink-0 group-hover:scale-110 transition-transform">
+                                ${m.icon}
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-xl md:text-2xl tracking-wide">${m.title}</h3>
+                                <p class="text-white/95 text-xs md:text-sm font-semibold mt-1 leading-snug">${m.desc}</p>
+                            </div>
+                        </button>
+                    `).join('')}
+                </div>
+            </div>`;
+        }
+
+        // --- HALAMAN 3: MENU MATERI (6 BAGIAN TUMBUHAN INTERAKTIF + NARASI) ---
+        function renderMateri() {
+            const currentPart = plantPartsData.find(p => p.id === state.activeMateriId) || plantPartsData[0];
+
+            return `
+            <div class="space-y-5">
+                <div class="bg-white rounded-3xl border-4 border-green-500 p-4 md:p-6 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-green-100 pb-4">
+                        <div>
+                            <span class="bg-green-100 text-green-800 font-bold px-3 py-1 rounded-full text-xs">MATERI PEMBELAJARAN</span>
+                            <h2 class="text-2xl md:text-3xl font-display font-bold text-green-800 mt-1">Bagian-Bagian Tumbuhan dan Fungsinya</h2>
+                        </div>
+                        <button onclick="speakIndonesian('${currentPart.narration.replace(/'/g, "\\'")}')" class="btn-kid bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-5 py-3 rounded-2xl flex items-center gap-2 text-base">
+                            <span>🔊</span> DENGARKAN MATERI ${currentPart.name.toUpperCase()}
+                        </button>
+                    </div>
+
+                    <!-- Tab Navigasi 6 Bagian Tumbuhan -->
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 my-4">
+                        ${plantPartsData.map((p, i) => `
+                            <button onclick="selectMateriTab('${p.id}')" class="btn-kid py-2.5 px-2 rounded-2xl font-display font-bold text-sm md:text-base border-2 transition-all ${state.activeMateriId === p.id ? 'bg-green-600 text-white border-green-800 scale-105' : 'bg-green-50 text-green-900 border-green-300 hover:bg-green-100'}">
+                                ${String.fromCharCode(65 + i)}. ${p.name.toUpperCase()}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Kartu Detail Bagian Tumbuhan Terpilih -->
+                    <div class="${currentPart.bgLight} border-4 ${currentPart.borderColor} rounded-3xl p-5 md:p-7 mt-4 transition-all">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                            <!-- Ilustrasi Interaktif yang Bisa Diklik -->
+                            <div class="md:col-span-4 bg-white rounded-3xl p-4 border-2 ${currentPart.borderColor} shadow-md text-center">
+                                <div onclick="speakIndonesian('${currentPart.name}: ${currentPart.shortDesc.replace(/'/g, "\\'")}')" class="cursor-pointer hover:scale-105 transition-transform" title="Klik gambar untuk mendengarkan penjelasan singkat">
+                                    ${getPartIllustrationSVG(currentPart.id)}
+                                </div>
+                                <p class="text-xs font-bold text-slate-500 mt-2">👆 Klik gambar di atas untuk mendengar info singkat!</p>
+                                <button onclick="speakIndonesian('${currentPart.narration.replace(/'/g, "\\'")}')" class="btn-kid mt-3 w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold py-2 px-4 rounded-xl text-sm flex items-center justify-center gap-2">
+                                    <span>🗣️</span> Bacakan Penjelasan Lengkap
+                                </button>
+                            </div>
+
+                            <!-- Penjelasan Lengkap Materi -->
+                            <div class="md:col-span-8 space-y-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-4 py-1.5 rounded-2xl text-white font-display font-bold text-xl md:text-2xl shadow" style="background-color: ${currentPart.color}">
+                                        ${currentPart.name.toUpperCase()}
+                                    </span>
+                                </div>
+
+                                <div class="bg-white/90 rounded-2xl p-4 border border-slate-200">
+                                    <h4 class="font-display font-bold text-lg text-slate-800 mb-1">📖 Pengertian ${currentPart.name}:</h4>
+                                    <p class="text-slate-700 font-semibold leading-relaxed text-base">${currentPart.definition}</p>
+                                </div>
+
+                                <div class="bg-white/90 rounded-2xl p-4 border border-slate-200">
+                                    <h4 class="font-display font-bold text-lg text-slate-800 mb-2">⭐ Fungsi Utama ${currentPart.name}:</h4>
+                                    <ul class="space-y-2">
+                                        ${currentPart.functions.map(fn => `
+                                            <li class="flex items-start gap-2.5 text-slate-700 font-semibold text-base">
+                                                <span class="text-green-600 font-bold mt-0.5">✅</span>
+                                                <span>${fn}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+
+                                <div class="bg-yellow-100/90 rounded-2xl p-4 border-2 border-yellow-400">
+                                    <h4 class="font-display font-bold text-base text-yellow-900 mb-1">🌿 Contoh & Fakta Menarik:</h4>
+                                    <p class="text-yellow-950 font-semibold text-sm md:text-base">${currentPart.examples}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function selectMateriTab(id) {
+            playSound('click');
+            state.activeMateriId = id;
+            const part = plantPartsData.find(p => p.id === id);
+            renderPage();
+            if (part) {
+                speakIndonesian(`${part.name}. ${part.shortDesc}`);
+            }
+        }
+
+        // --- HALAMAN 4: MENU SIMULASI INTERAKTIF ---
+        function renderSimulasi() {
+            const activePart = plantPartsData.find(p => p.id === state.activeSimPart);
+            return `
+            <div class="space-y-6">
+                <!-- Bagian 1: Eksplorasi Tumbuhan Utuh & Animasi Fungsi -->
+                <div class="bg-white rounded-3xl border-4 border-sky-500 p-5 md:p-6 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <span class="bg-sky-100 text-sky-800 font-bold px-3 py-1 rounded-full text-xs">SIMULASI INTERAKTIF</span>
+                            <h2 class="text-2xl md:text-3xl font-display font-bold text-sky-800 mt-1">Jelajahi Anatomi & Cara Kerja Tumbuhan</h2>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <!-- Gambar Tumbuhan Utuh Interaktif -->
+                        <div class="lg:col-span-6 bg-gradient-to-b from-sky-100 to-green-50 rounded-3xl p-4 border-2 border-sky-300 text-center">
+                            <p class="text-xs md:text-sm font-bold text-sky-900 mb-2">👆 Klik langsung bagian Akar, Batang, Daun, Bunga, Buah, atau Biji pada gambar!</p>
+                            ${getFullPlantSVG(true)}
+                        </div>
+
+                        <!-- Panel Informasi & Kontrol Animasi -->
+                        <div class="lg:col-span-6 space-y-4">
+                            <!-- Kartu Info Bagian yang Diklik -->
+                            <div class="bg-amber-50 border-4 border-amber-400 rounded-3xl p-5 min-h-[190px] flex flex-col justify-between">
+                                ${activePart ? `
+                                    <div>
+                                        <div class="flex items-center justify-between">
+                                            <h3 class="font-display font-bold text-2xl text-amber-900">Bagian: ${activePart.name}</h3>
+                                            <button onclick="speakIndonesian('${activePart.name}. ${activePart.shortDesc.replace(/'/g, "\\'")}')" class="btn-kid bg-sky-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold">🔊 Dengarkan</button>
+                                        </div>
+                                        <p class="text-slate-700 font-semibold mt-2 text-base">${activePart.shortDesc}</p>
+                                        <div class="mt-3 bg-white p-3 rounded-xl border border-amber-200 text-sm font-bold text-green-800">
+                                            💡 Fungsi Utama: ${activePart.functions[0]}
+                                        </div>
+                                    </div>
+                                ` : `
+                                    <div class="text-center my-auto py-6">
+                                        <div class="text-4xl mb-2">👈</div>
+                                        <p class="font-display font-bold text-lg text-amber-900">Belum ada bagian yang dipilih</p>
+                                        <p class="text-sm font-semibold text-slate-600">Silakan klik salah satu bagian pada gambar tumbuhan di samping untuk melihat penjelasannya!</p>
+                                    </div>
+                                `}
+                            </div>
+
+                            <!-- Tombol Animasi Proses Tumbuhan -->
+                            <div class="bg-green-50 border-2 border-green-400 rounded-3xl p-4 space-y-3">
+                                <h4 class="font-display font-bold text-green-900 text-base md:text-lg">🎬 Lihat Animasi Fungsi Tumbuhan:</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <button onclick="triggerSimAnim('air')" class="btn-kid py-2.5 px-3 rounded-xl font-bold text-xs md:text-sm ${state.simAnimType === 'air' ? 'bg-sky-600 text-white' : 'bg-white text-sky-800 border-2 border-sky-400'}">
+                                        💧 Pengangkutan Air
+                                    </button>
+                                    <button onclick="triggerSimAnim('fotosintesis')" class="btn-kid py-2.5 px-3 rounded-xl font-bold text-xs md:text-sm ${state.simAnimType === 'fotosintesis' ? 'bg-amber-500 text-white' : 'bg-white text-amber-800 border-2 border-amber-400'}">
+                                        ☀️ Fotosintesis Daun
+                                    </button>
+                                    <button onclick="triggerSimAnim('penyerbukan')" class="btn-kid py-2.5 px-3 rounded-xl font-bold text-xs md:text-sm ${state.simAnimType === 'penyerbukan' ? 'bg-pink-600 text-white' : 'bg-white text-pink-800 border-2 border-pink-400'}">
+                                        🐝 Penyerbukan Bunga
+                                    </button>
+                                </div>
+                                ${state.simAnimType !== 'none' ? `
+                                    <div class="bg-white p-3 rounded-xl text-xs md:text-sm font-bold text-slate-700 border border-green-300">
+                                        ${state.simAnimType === 'air' ? '💧 Air diserap oleh akar dari dalam tanah, lalu mengalir naik melewati pembuluh batang menuju ke daun!' : ''}
+                                        ${state.simAnimType === 'fotosintesis' ? '☀️ Daun menangkap cahaya matahari dan karbon dioksida untuk memasak makanan, lalu melepaskan oksigen segar!' : ''}
+                                        ${state.simAnimType === 'penyerbukan' ? '🐝 Lebah hinggap di bunga dan membantu menempelkan serbuk sari ke kepala putik sehingga kelak tumbuh buah dan biji!' : ''}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bagian 2: Aktivitas Memasangkan Nama Bagian Tumbuhan dengan Gambar -->
+                <div class="bg-white rounded-3xl border-4 border-yellow-400 p-5 md:p-6 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-xl md:text-2xl font-display font-bold text-amber-800">🧩 Latihan Simulasi: Pasangkan Gambar dengan Nama Bagian Tumbuhan</h3>
+                            <p class="text-sm font-semibold text-slate-600">Pilih nama bagian tumbuhan yang tepat pada setiap kotak gambar di bawah ini!</p>
+                        </div>
+                        <button onclick="resetSimMatch()" class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-4 py-2 rounded-xl text-xs">🔄 Ulangi Latihan</button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+                        ${plantPartsData.map(p => {
+                            const matched = state.simMatchedItems[p.id];
+                            return `
+                            <div class="border-2 ${matched === 'correct' ? 'border-green-500 bg-green-50' : 'border-slate-200 bg-slate-50'} rounded-2xl p-3 text-center flex flex-col justify-between">
+                                <div class="scale-75 -my-4">${getPartIllustrationSVG(p.id)}</div>
+                                <select onchange="checkSimMatch('${p.id}', this.value)" class="mt-2 w-full p-2 rounded-xl border-2 border-sky-400 font-bold text-xs md:text-sm bg-white">
+                                    <option value="">-- Pilih Nama --</option>
+                                    <option value="akar" ${matched === 'correct' && p.id === 'akar' ? 'selected' : ''}>Akar</option>
+                                    <option value="batang" ${matched === 'correct' && p.id === 'batang' ? 'selected' : ''}>Batang</option>
+                                    <option value="daun" ${matched === 'correct' && p.id === 'daun' ? 'selected' : ''}>Daun</option>
+                                    <option value="bunga" ${matched === 'correct' && p.id === 'bunga' ? 'selected' : ''}>Bunga</option>
+                                    <option value="buah" ${matched === 'correct' && p.id === 'buah' ? 'selected' : ''}>Buah</option>
+                                    <option value="biji" ${matched === 'correct' && p.id === 'biji' ? 'selected' : ''}>Biji</option>
+                                </select>
+                                <div class="mt-1.5 text-xs font-extrabold ${matched === 'correct' ? 'text-green-600' : 'text-slate-400'}">
+                                    ${matched === 'correct' ? '✅ Tepat Sekali!' : 'Belum cocok'}
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function selectSimPart(partId) {
+            playSound('click');
+            state.activeSimPart = partId;
+            const part = plantPartsData.find(p => p.id === partId);
+            renderPage();
+            if (part) {
+                speakIndonesian(`Ini adalah ${part.name}. ${part.shortDesc}`);
+            }
+        }
+
+        function triggerSimAnim(type) {
+            playSound('click');
+            state.simAnimType = type;
+            renderPage();
+            if (type === 'air') speakIndonesian('Perhatikan aliran air berwarna biru yang diserap akar dan naik melalui batang menuju daun.');
+            if (type === 'fotosintesis') speakIndonesian('Cahaya matahari mengenai daun hijau untuk proses fotosintesis menghasilkan makanan dan oksigen.');
+            if (type === 'penyerbukan') speakIndonesian('Lebah membantu proses penyerbukan pada bunga agar dapat tumbuh menjadi buah dan biji.');
+        }
+
+        function checkSimMatch(targetId, selectedVal) {
+            if (!selectedVal) return;
+            if (targetId === selectedVal) {
+                playSound('correct');
+                state.simMatchedItems[targetId] = 'correct';
+                showToast(`Hebat! Itu memang gambar ${targetId.toUpperCase()}!`, '🎉');
+                speakIndonesian(`Hebat! Jawabanmu benar, itu adalah ${targetId}.`);
+            } else {
+                playSound('wrong');
+                showToast('Ups, kurang tepat! Coba perhatikan bentuk gambarnya lagi ya.', '💪');
+                speakIndonesian('Ayo coba lagi, perhatikan ciri-ciri gambarnya dengan teliti!');
+            }
+            renderPage();
+        }
+
+        function resetSimMatch() {
+            playSound('click');
+            state.simMatchedItems = {};
+            renderPage();
+        }
+
+        // --- HALAMAN 5: MENU PRAKTIKUM (MENGAMATI PERJALANAN AIR PADA TUMBUHAN) ---
+        function renderPraktikum() {
+            const steps = [
+                'Siapkan gelas bening yang bersih.',
+                'Masukkan air bersih ke dalam gelas hingga setengah bagian.',
+                'Tambahkan 5–10 tetes pewarna makanan agar terlihat jelas.',
+                'Masukkan batang seledri segar ke dalam gelas berisi air berwarna.',
+                'Amati perubahan warna pada batang dan daun seledri setelah beberapa jam.',
+                'Diskusikan bersama teman dan guru bagaimana air dapat naik ke daun.'
+            ];
+
+            return `
+            <div class="space-y-6">
+                <div class="bg-white rounded-3xl border-4 border-teal-500 p-5 md:p-7 shadow-lg space-y-6">
+                    <!-- Header Praktikum & Peringatan Pendampingan Guru -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-teal-100 pb-4">
+                        <div>
+                            <span class="bg-teal-100 text-teal-800 font-bold px-3 py-1 rounded-full text-xs">PRAKTIKUM IPAS</span>
+                            <h2 class="text-2xl md:text-3xl font-display font-bold text-teal-800 mt-1">
+                                🧪 Mengamati Perjalanan Air pada Tumbuhan
+                            </h2>
+                        </div>
+                        <div class="bg-amber-100 border-2 border-amber-400 text-amber-950 px-4 py-2.5 rounded-2xl font-bold text-xs md:text-sm flex items-center gap-2">
+                            <span class="text-xl">👩‍🏫</span>
+                            <span>Penting: Kegiatan praktikum ini dilakukan dengan pendampingan Bapak/Ibu Guru!</span>
+                        </div>
+                    </div>
+
+                    <!-- Alat dan Bahan dengan Ilustrasi -->
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-slate-800 mb-3">🧰 Alat dan Bahan yang Diperlukan:</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="bg-green-50 border-2 border-green-300 rounded-2xl p-4 text-center">
+                                <div class="text-4xl mb-2">🥬</div>
+                                <p class="font-display font-bold text-green-900">Batang Seledri</p>
+                                <p class="text-xs text-slate-600 font-semibold">1–2 batang segar berdaun</p>
+                            </div>
+                            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 text-center">
+                                <div class="text-4xl mb-2">🥛</div>
+                                <p class="font-display font-bold text-sky-900">Gelas Bening</p>
+                                <p class="text-xs text-slate-600 font-semibold">Plastik bening atau kaca</p>
+                            </div>
+                            <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-4 text-center">
+                                <div class="text-4xl mb-2">💧</div>
+                                <p class="font-display font-bold text-blue-900">Air Secukupnya</p>
+                                <p class="text-xs text-slate-600 font-semibold">Setengah tinggi gelas</p>
+                            </div>
+                            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 text-center">
+                                <div class="text-4xl mb-2">🎨</div>
+                                <p class="font-display font-bold text-rose-900">Pewarna Makanan</p>
+                                <p class="text-xs text-slate-600 font-semibold">Merah, biru, atau oranye</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Visual Praktikum + Langkah-Langkah -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-slate-50 p-5 rounded-3xl border-2 border-slate-200">
+                        <!-- Ilustrasi Proses Pengamatan Interaktif -->
+                        <div class="lg:col-span-5 bg-white rounded-3xl p-4 border-2 border-teal-300 text-center shadow-sm">
+                            <h4 class="font-display font-bold text-teal-800 mb-2">🔍 Simulasi Pengamatan Gelas Seledri</h4>
+                            <svg viewBox="0 0 220 260" class="w-48 h-56 mx-auto">
+                                <!-- Batang Seledri -->
+                                <path d="M98 190 L92 75 L104 75 L108 190 Z" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+                                <path d="M112 190 L122 80 L132 82 L120 190 Z" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+                                <!-- Pembuluh air naik (berubah saat tahap 5/6) -->
+                                ${state.prakStep >= 5 ? `
+                                    <line x1="100" y1="185" x2="98" y2="75" stroke="${state.prakColor}" stroke-width="3" class="water-flow-line"/>
+                                    <line x1="118" y1="185" x2="126" y2="80" stroke="${state.prakColor}" stroke-width="3" class="water-flow-line"/>
+                                ` : ''}
+                                <!-- Daun Seledri -->
+                                <circle cx="92" cy="65" r="22" fill="${state.prakStep >= 5 ? state.prakColor : '#22c55e'}" opacity="0.85"/>
+                                <circle cx="126" cy="68" r="22" fill="${state.prakStep >= 5 ? state.prakColor : '#22c55e'}" opacity="0.85"/>
+                                <circle cx="108" cy="52" r="20" fill="#4ade80" opacity="0.8"/>
+                                <!-- Air di dalam gelas -->
+                                ${state.prakStep >= 2 ? `
+                                    <rect x="64" y="135" width="92" height="80" rx="6" fill="${state.prakStep >= 3 ? state.prakColor : '#38bdf8'}" opacity="0.65"/>
+                                ` : ''}
+                                <!-- Gelas Bening -->
+                                <path d="M60 105 L64 215 Q65 222 72 222 L148 222 Q155 222 156 215 L160 105" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+
+                            <!-- Kontrol Tahap Pengamatan & Warna -->
+                            <div class="mt-2 space-y-2">
+                                <div class="flex justify-center gap-2">
+                                    <button onclick="setPrakColor('#ef4444')" class="w-7 h-7 rounded-full bg-red-500 border-2 border-white shadow" title="Pewarna Merah"></button>
+                                    <button onclick="setPrakColor('#2563eb')" class="w-7 h-7 rounded-full bg-blue-600 border-2 border-white shadow" title="Pewarna Biru"></button>
+                                    <button onclick="setPrakColor('#9333ea')" class="w-7 h-7 rounded-full bg-purple-600 border-2 border-white shadow" title="Pewarna Ungu"></button>
+                                </div>
+                                <div class="flex justify-center gap-2">
+                                    <button onclick="changePrakStep(-1)" class="btn-kid bg-slate-200 px-3 py-1 rounded-xl text-xs font-bold">⬅️ Tahap Sebelumnya</button>
+                                    <span class="px-2 py-1 font-bold text-xs text-teal-800">Tahap ${state.prakStep}/6</span>
+                                    <button onclick="changePrakStep(1)" class="btn-kid bg-teal-500 text-white px-3 py-1 rounded-xl text-xs font-bold">Tahap Berikutnya ➡️</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Daftar Langkah Kegiatan -->
+                        <div class="lg:col-span-7 space-y-3">
+                            <h4 class="font-display font-bold text-xl text-slate-800">📋 Langkah-Langkah Kegiatan Praktikum:</h4>
+                            <div class="space-y-2">
+                                ${steps.map((st, idx) => `
+                                    <div onclick="setPrakStep(${idx + 1})" class="cursor-pointer p-3 rounded-2xl border-2 flex items-center gap-3 transition-all ${state.prakStep === idx + 1 ? 'bg-teal-600 text-white border-teal-800 shadow-md' : 'bg-white text-slate-700 border-slate-200 hover:border-teal-400'}">
+                                        <span class="w-8 h-8 rounded-full font-display font-bold flex items-center justify-center shrink-0 ${state.prakStep === idx + 1 ? 'bg-white text-teal-700' : 'bg-teal-100 text-teal-800'}">${idx + 1}</span>
+                                        <span class="font-bold text-sm md:text-base">${st}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Hasil Pengamatan, Pertanyaan Diskusi & Kesimpulan -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 space-y-3">
+                            <h4 class="font-display font-bold text-lg text-sky-900">🔎 Pertanyaan Diskusi:</h4>
+                            <ol class="list-decimal list-inside space-y-2 text-sm font-bold text-slate-700">
+                                <li>Apa perubahan warna yang terjadi pada batang dan daun seledri setelah direndam air berwarna?</li>
+                                <li>Bagian tumbuhan manakah yang berperan sebagai jalan naiknya air berwarna menuju daun?</li>
+                                <li>Apa yang akan terjadi pada tumbuhan jika batangnya rusak atau patah?</li>
+                            </ol>
+                        </div>
+
+                        <div class="bg-green-50 border-2 border-green-300 rounded-2xl p-4 space-y-3">
+                            <h4 class="font-display font-bold text-lg text-green-900">✍️ Catatan Hasil Pengamatan & Kesimpulan:</h4>
+                            <div>
+                                <label class="block text-xs font-bold text-green-800 mb-1">Hasil Pengamatanmu:</label>
+                                <textarea id="prak-obs-input" oninput="syncPrakToLkpd()" rows="2" placeholder="Tuliskan perubahan yang kamu lihat pada seledri..." class="w-full p-2.5 rounded-xl border-2 border-green-400 text-sm font-semibold bg-white">${state.prakObs}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-green-800 mb-1">Kesimpulan Praktikum:</label>
+                                <textarea id="prak-conc-input" oninput="syncPrakToLkpd()" rows="2" placeholder="Jadi, fungsi batang dalam percobaan ini adalah..." class="w-full p-2.5 rounded-xl border-2 border-green-400 text-sm font-semibold bg-white">${state.prakConc}</textarea>
+                            </div>
+                            <button onclick="savePrakNote()" class="btn-kid bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-2 rounded-xl text-xs md:text-sm">
+                                💾 Simpan ke Catatan & LKPD
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function setPrakColor(hex) {
+            playSound('click');
+            state.prakColor = hex;
+            renderPage();
+        }
+        function setPrakStep(num) {
+            playSound('click');
+            state.prakStep = num;
+            renderPage();
+        }
+        function changePrakStep(delta) {
+            playSound('click');
+            state.prakStep = Math.min(6, Math.max(1, state.prakStep + delta));
+            renderPage();
+        }
+        function syncPrakToLkpd() {
+            state.prakObs = document.getElementById('prak-obs-input').value;
+            state.prakConc = document.getElementById('prak-conc-input').value;
+            state.lkpdData.keg3 = state.prakObs;
+        }
+        function savePrakNote() {
+            playSound('correct');
+            syncPrakToLkpd();
+            showToast('Hasil pengamatan praktikum berhasil disimpan ke LKPD!', '✅');
+            speakIndonesian('Bagus sekali! Catatan hasil praktikum kamu telah tersimpan.');
+        }
+
+        // --- HALAMAN 6: MENU GAME EDUKASI (4 GAME SERU) ---
+        const game1Questions = [
+            { part: 'akar', options: ['Akar', 'Batang', 'Bunga', 'Buah'] },
+            { part: 'daun', options: ['Biji', 'Daun', 'Akar', 'Batang'] },
+            { part: 'bunga', options: ['Buah', 'Akar', 'Bunga', 'Batang'] },
+            { part: 'buah', options: ['Daun', 'Buah', 'Akar', 'Biji'] },
+            { part: 'biji', options: ['Biji', 'Bunga', 'Daun', 'Batang'] }
+        ];
+
+        const game3Statements = [
+            { stmt: 'Akar berfungsi menyerap air dan zat hara dari dalam tanah.', ans: true },
+            { stmt: 'Proses fotosintesis pada tumbuhan terjadi di dalam biji.', ans: false },
+            { stmt: 'Batang menyalurkan air dari akar menuju ke daun.', ans: true },
+            { stmt: 'Bunga memiliki warna cerah untuk menarik serangga membantu penyerbukan.', ans: true },
+            { stmt: 'Buah berfungsi menyerap cahaya matahari untuk memasak makanan.', ans: false }
+        ];
+
+        const game4Quiz = [
+            { q: 'Bagian tumbuhan yang dijuluki sebagai "dapur tumbuhan" adalah ....', opts: ['Akar', 'Batang', 'Daun', 'Biji'], ans: 2 },
+            { q: 'Calon tumbuhan baru yang terlindungi di dalam daging buah adalah ....', opts: ['Bunga', 'Biji', 'Akar', 'Ranting'], ans: 1 },
+            { q: 'Tumbuhan tebu menyimpan cadangan makanannya pada bagian ....', opts: ['Batang', 'Bunga', 'Biji', 'Daun'], ans: 0 },
+            { q: 'Alat perkembangbiakan generatif pada tumbuhan adalah ....', opts: ['Akar', 'Batang', 'Daun', 'Bunga'], ans: 3 },
+            { q: 'Akar yang dimiliki oleh pohon padi dan jagung berbentuk ....', opts: ['Tunggang', 'Serabut', 'Gantung', 'Napas'], ans: 1 }
+        ];
+
+        function renderGame() {
+            if (state.activeGame === 'menu') {
+                return `
+                <div class="space-y-6">
+                    <div class="bg-white rounded-3xl border-4 border-amber-400 p-6 shadow-lg text-center">
+                        <span class="bg-amber-100 text-amber-900 font-bold px-4 py-1 rounded-full text-xs">ARENA BERMAIN & BELAJAR</span>
+                        <h2 class="text-3xl font-display font-bold text-amber-700 mt-2">🎮 Pilih Permainan Edukasi Seru!</h2>
+                        <p class="text-slate-600 font-semibold mt-1">Kumpulkan skor tertinggi dan jadilah Juara Sahabat Tumbuhan!</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 text-left">
+                            <button onclick="startGame('game1')" class="btn-kid bg-gradient-to-r from-green-500 to-emerald-600 text-white p-5 rounded-3xl flex items-center gap-4">
+                                <span class="text-5xl">🖼️</span>
+                                <div>
+                                    <h3 class="font-display font-bold text-xl">GAME 1: TEBAK GAMBAR</h3>
+                                    <p class="text-xs md:text-sm text-green-100 font-semibold">Lihat ilustrasi tumbuhan dan tebak nama bagiannya!</p>
+                                </div>
+                            </button>
+
+                            <button onclick="startGame('game2')" class="btn-kid bg-gradient-to-r from-sky-500 to-blue-600 text-white p-5 rounded-3xl flex items-center gap-4">
+                                <span class="text-5xl">🔗</span>
+                                <div>
+                                    <h3 class="font-display font-bold text-xl">GAME 2: PASANGKAN FUNGSI</h3>
+                                    <p class="text-xs md:text-sm text-sky-100 font-semibold">Cocokkan setiap bagian tumbuhan dengan fungsinya!</p>
+                                </div>
+                            </button>
+
+                            <button onclick="startGame('game3')" class="btn-kid bg-gradient-to-r from-purple-500 to-indigo-600 text-white p-5 rounded-3xl flex items-center gap-4">
+                                <span class="text-5xl">⚖️</span>
+                                <div>
+                                    <h3 class="font-display font-bold text-xl">GAME 3: BENAR ATAU SALAH</h3>
+                                    <p class="text-xs md:text-sm text-purple-100 font-semibold">Tentukan pernyataan tentang tumbuhan benar atau salah!</p>
+                                </div>
+                            </button>
+
+                            <button onclick="startGame('game4')" class="btn-kid bg-gradient-to-r from-rose-500 to-orange-500 text-white p-5 rounded-3xl flex items-center gap-4">
+                                <span class="text-5xl">⚡</span>
+                                <div>
+                                    <h3 class="font-display font-bold text-xl">GAME 4: KUIS CEPAT</h3>
+                                    <p class="text-xs md:text-sm text-rose-100 font-semibold">Jawab 5 soal pilihan ganda dengan cepat dan tepat!</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            // Render Game Aktif
+            return `
+            <div class="bg-white rounded-3xl border-4 border-amber-400 p-5 md:p-7 shadow-lg max-w-3xl mx-auto">
+                <div class="flex items-center justify-between border-b-2 border-amber-100 pb-3 mb-5">
+                    <button onclick="startGame('menu')" class="btn-kid bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-1.5 rounded-xl text-xs">⬅️ Pilih Game Lain</button>
+                    <div class="bg-amber-100 border-2 border-amber-400 px-4 py-1 rounded-full font-display font-bold text-amber-900">
+                        ⭐ Skor: ${state.gameScore}
+                    </div>
+                </div>
+                ${renderActiveGameContent()}
+            </div>`;
+        }
+
+        function renderActiveGameContent() {
+            // GAME 1: TEBAK GAMBAR
+            if (state.activeGame === 'game1') {
+                if (state.gameIndex >= game1Questions.length) {
+                    return renderGameFinish(game1Questions.length * 20);
+                }
+                const item = game1Questions[state.gameIndex];
+                return `
+                <div class="text-center space-y-5">
+                    <h3 class="font-display font-bold text-2xl text-green-700">🖼️ GAME 1: Tebak Gambar (${state.gameIndex + 1}/${game1Questions.length})</h3>
+                    <div class="bg-green-50 border-2 border-green-300 rounded-3xl p-4 inline-block">
+                        ${getPartIllustrationSVG(item.part)}
+                    </div>
+                    <p class="font-bold text-slate-700">Apakah nama bagian tumbuhan pada gambar di atas?</p>
+                    <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+                        ${item.options.map(opt => `
+                            <button onclick="answerGame1('${opt.toLowerCase()}', '${item.part}')" class="btn-kid bg-sky-500 hover:bg-sky-600 text-white font-display font-bold py-3.5 px-4 rounded-2xl text-lg">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }
+
+            // GAME 2: PASANGKAN BAGIAN TUMBUHAN DENGAN FUNGSINYA
+            if (state.activeGame === 'game2') {
+                if (state.game2Matched.length >= 6) {
+                    return renderGameFinish(120);
+                }
+                const shortFuncs = [
+                    { id: 'akar', text: 'Menyerap air & zat hara dari tanah' },
+                    { id: 'batang', text: 'Mengangkut air dari akar ke daun' },
+                    { id: 'daun', text: 'Tempat membuat makanan (fotosintesis)' },
+                    { id: 'bunga', text: 'Alat perkembangbiakan & menarik serangga' },
+                    { id: 'buah', text: 'Melindungi biji & menyimpan cadangan makanan' },
+                    { id: 'biji', text: 'Calon individu tumbuhan baru' }
+                ];
+                return `
+                <div class="space-y-4">
+                    <div class="text-center">
+                        <h3 class="font-display font-bold text-2xl text-sky-700">🔗 GAME 2: Pasangkan Bagian & Fungsinya</h3>
+                        <p class="text-xs md:text-sm font-bold text-slate-600">Klik nama bagian tumbuhan di sebelah kiri, lalu klik fungsinya yang tepat di sebelah kanan!</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <p class="font-display font-bold text-center text-green-800">Bagian Tumbuhan</p>
+                            ${plantPartsData.map(p => {
+                                const isDone = state.game2Matched.includes(p.id);
+                                const isSel = state.game2SelectedLeft === p.id;
+                                return `
+                                <button ${isDone ? 'disabled' : ''} onclick="selectGame2Left('${p.id}')" class="w-full p-3 rounded-2xl font-display font-bold text-left flex items-center justify-between border-2 transition-all ${isDone ? 'bg-green-100 border-green-400 text-green-700 opacity-60' : isSel ? 'bg-amber-400 border-amber-600 text-slate-900 scale-102' : 'bg-white border-slate-300 hover:border-sky-400'}">
+                                    <span>🌿 ${p.name.toUpperCase()}</span>
+                                    <span>${isDone ? '✅' : isSel ? '👈 Dipilih' : ''}</span>
+                                </button>`;
+                            }).join('')}
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-display font-bold text-center text-sky-800">Fungsi Utama</p>
+                            ${[...shortFuncs].reverse().map(f => {
+                                const isDone = state.game2Matched.includes(f.id);
+                                return `
+                                <button ${isDone ? 'disabled' : ''} onclick="selectGame2Right('${f.id}')" class="w-full p-3 rounded-2xl font-bold text-xs md:text-sm text-left border-2 transition-all ${isDone ? 'bg-green-100 border-green-400 text-green-700 opacity-60' : 'bg-sky-50 border-sky-300 hover:bg-sky-100 text-slate-800'}">
+                                    ${isDone ? '✅ ' : '🎯 '} ${f.text}
+                                </button>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>`;
+            }
+
+            // GAME 3: BENAR ATAU SALAH
+            if (state.activeGame === 'game3') {
+                if (state.gameIndex >= game3Statements.length) {
+                    return renderGameFinish(game3Statements.length * 20);
+                }
+                const item = game3Statements[state.gameIndex];
+                return `
+                <div class="text-center space-y-6">
+                    <h3 class="font-display font-bold text-2xl text-purple-700">⚖️ GAME 3: Benar atau Salah (${state.gameIndex + 1}/${game3Statements.length})</h3>
+                    <div class="bg-purple-50 border-4 border-purple-300 rounded-3xl p-6">
+                        <p class="font-display font-bold text-xl md:text-2xl text-slate-800">"${item.stmt}"</p>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button onclick="answerGame3(true, ${item.ans})" class="btn-kid bg-green-500 hover:bg-green-600 text-white font-display font-bold text-xl px-8 py-4 rounded-2xl">
+                            ✅ BENAR
+                        </button>
+                        <button onclick="answerGame3(false, ${item.ans})" class="btn-kid bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-xl px-8 py-4 rounded-2xl">
+                            ❌ SALAH
+                        </button>
+                    </div>
+                </div>`;
+            }
+
+            // GAME 4: KUIS CEPAT
+            if (state.activeGame === 'game4') {
+                if (state.gameIndex >= game4Quiz.length) {
+                    return renderGameFinish(game4Quiz.length * 20);
+                }
+                const item = game4Quiz[state.gameIndex];
+                return `
+                <div class="space-y-5">
+                    <h3 class="font-display font-bold text-2xl text-rose-700 text-center">⚡ GAME 4: Kuis Cepat (${state.gameIndex + 1}/${game4Quiz.length})</h3>
+                    <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-5">
+                        <p class="font-bold text-lg text-slate-800">${item.q}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${item.opts.map((opt, idx) => `
+                            <button onclick="answerGame4(${idx}, ${item.ans})" class="btn-kid bg-white hover:bg-amber-100 border-2 border-amber-400 text-slate-800 font-bold py-3.5 px-4 rounded-2xl text-left flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-full bg-amber-400 text-slate-900 font-display flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }
+        }
+
+        function renderGameFinish(maxScore) {
+            return `
+            <div class="text-center py-6 space-y-4">
+                <div class="text-6xl animate-bounce">🏆</div>
+                <h3 class="font-display font-bold text-3xl text-green-700">Permainan Selesai!</h3>
+                <p class="text-lg font-bold text-slate-700">Skor Akhir Kamu: <span class="text-3xl text-amber-600 font-display">${state.gameScore}</span> / ${maxScore}</p>
+                <p class="bg-green-100 text-green-800 font-bold px-4 py-2 rounded-2xl inline-block">
+                    🌟 Luar biasa, ${state.studentName}! Teruslah berlatih agar semakin pintar!
+                </p>
+                <div class="flex flex-wrap justify-center gap-3 pt-3">
+                    <button onclick="startGame(state.activeGame)" class="btn-kid bg-green-500 hover:bg-green-600 text-white font-display font-bold px-6 py-3 rounded-2xl">
+                        🔄 Bermain Kembali
+                    </button>
+                    <button onclick="startGame('menu')" class="btn-kid bg-sky-500 hover:bg-sky-600 text-white font-display font-bold px-6 py-3 rounded-2xl">
+                        🎮 Pilih Game Lain
+                    </button>
+                </div>
+            </div>`;
+        }
+
+        function startGame(gameId) {
+            playSound('click');
+            state.activeGame = gameId;
+            state.gameScore = 0;
+            state.gameIndex = 0;
+            state.game2SelectedLeft = null;
+            state.game2Matched = [];
+            renderPage();
+        }
+
+        function answerGame1(chosen, correct) {
+            if (chosen === correct) {
+                playSound('correct');
+                state.gameScore += 20;
+                showToast('Benar sekali! Hebat!', '🎉');
+                speakIndonesian('Benar sekali! Hebat!');
+            } else {
+                playSound('wrong');
+                showToast(`Belum tepat, itu gambar ${correct.toUpperCase()}!`, '💪');
+                speakIndonesian(`Tetap semangat! Itu adalah gambar ${correct}.`);
+            }
+            state.gameIndex++;
+            renderPage();
+        }
+
+        function selectGame2Left(id) {
+            playSound('click');
+            state.game2SelectedLeft = id;
+            renderPage();
+        }
+
+        function selectGame2Right(targetId) {
+            if (!state.game2SelectedLeft) {
+                showToast('Pilih dulu nama bagian tumbuhan di kolom kiri ya!', '👈');
+                return;
+            }
+            if (state.game2SelectedLeft === targetId) {
+                playSound('correct');
+                state.game2Matched.push(targetId);
+                state.gameScore += 20;
+                state.game2SelectedLeft = null;
+                showToast('Cocok! Pasangan yang tepat!', '🌟');
+                speakIndonesian('Bagus sekali! Pasanganmu tepat!');
+            } else {
+                playSound('wrong');
+                state.game2SelectedLeft = null;
+                showToast('Kurang cocok, coba pasangkan lagi ya!', '💪');
+                speakIndonesian('Ayo coba lagi, pasangan belum sesuai!');
+            }
+            renderPage();
+        }
+
+        function answerGame3(chosen, correct) {
+            if (chosen === correct) {
+                playSound('correct');
+                state.gameScore += 20;
+                showToast('Tepat sekali! Jawabanmu benar!', '🎉');
+                speakIndonesian('Tepat sekali!');
+            } else {
+                playSound('wrong');
+                showToast('Kurang tepat, terus semangat belajar ya!', '💪');
+                speakIndonesian('Belum tepat, tetap semangat!');
+            }
+            state.gameIndex++;
+            renderPage();
+        }
+
+        function answerGame4(chosenIdx, correctIdx) {
+            if (chosenIdx === correctIdx) {
+                playSound('correct');
+                state.gameScore += 20;
+                showToast('Mantap! +20 Poin!', '⚡');
+                speakIndonesian('Mantap! Jawaban benar!');
+            } else {
+                playSound('wrong');
+                showToast('Sayang sekali kurang tepat!', '💪');
+                speakIndonesian('Ayo coba soal berikutnya!');
+            }
+            state.gameIndex++;
+            renderPage();
+        }
+
+        // --- HALAMAN 7: MENU LKPD DIGITAL (BISA DIISI, DISIMPAN & DICETAK) ---
+        function renderLKPD() {
+            const diskusiQs = [
+                'Bagian tumbuhan manakah yang berfungsi menyerap air dari dalam tanah?',
+                'Mengapa daun pada tumbuhan umumnya berwarna hijau?',
+                'Apa fungsi bunga bagi kelangsungan hidup tumbuhan?',
+                'Mengapa buah sangat penting bagi biji yang ada di dalamnya?',
+                'Apa syarat agar sebuah biji dapat tumbuh berkecambah menjadi tumbuhan baru?'
+            ];
+
+            return `
+            <div class="space-y-4">
+                <!-- Bar Tombol Simpan & Cetak -->
+                <div class="bg-white rounded-2xl border-2 border-indigo-400 p-4 shadow flex flex-wrap items-center justify-between gap-3 no-print">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-indigo-900">📝 LKPD Digital Interaktif</h3>
+                        <p class="text-xs font-semibold text-slate-600">Isi jawaban langsung di kolom di bawah, lalu simpan atau cetak lembar kerjamu.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="saveLKPD()" class="btn-kid bg-green-600 hover:bg-green-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5">
+                            <span>💾</span> SIMPAN JAWABAN
+                        </button>
+                        <button onclick="printLKPD()" class="btn-kid bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm flex items-center gap-1.5">
+                            <span>🖨️</span> CETAK LKPD
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Dokumen LKPD (Printable) -->
+                <div id="lkpd-printable" class="bg-white rounded-3xl border-4 border-indigo-500 p-6 md:p-8 shadow-lg space-y-6">
+                    <div class="text-center border-b-4 border-double border-slate-300 pb-4">
+                        <p class="text-xs font-bold uppercase tracking-widest text-indigo-700">SD NEGERI WAY KALAM • IPAS KELAS IV (FASE B)</p>
+                        <h2 class="text-2xl md:text-3xl font-display font-bold text-slate-900 mt-1">LEMBAR KERJA PESERTA DIDIK (LKPD)</h2>
+                        <p class="font-bold text-green-700 text-base md:text-lg">Materi: Mengenal Bagian-Bagian Tumbuhan dan Fungsinya</p>
+                    </div>
+
+                    <!-- A. Identitas Siswa -->
+                    <div class="bg-indigo-50/70 p-4 rounded-2xl border-2 border-indigo-200">
+                        <h3 class="font-display font-bold text-lg text-indigo-900 mb-3">A. Identitas Peserta Didik</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap:</label>
+                                <input type="text" id="lkpd-nama" value="${state.lkpdData.nama || state.studentName}" class="w-full p-2 rounded-xl border border-indigo-300 font-bold text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Kelas:</label>
+                                <input type="text" id="lkpd-kelas" value="${state.lkpdData.kelas}" class="w-full p-2 rounded-xl border border-indigo-300 font-bold text-sm bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal:</label>
+                                <input type="date" id="lkpd-tanggal" value="${state.lkpdData.tanggal}" class="w-full p-2 rounded-xl border border-indigo-300 font-bold text-sm bg-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- B. Kegiatan 1: Mengamati Gambar Tumbuhan -->
+                    <div class="space-y-3">
+                        <h3 class="font-display font-bold text-lg text-green-800">B. Kegiatan 1: Mengamati Gambar Tumbuhan</h3>
+                        <p class="text-sm font-semibold text-slate-600">Perhatikan nomor 1 sampai 6 pada gambar tumbuhan berikut, kemudian tuliskan nama bagian tumbuhan yang sesuai!</p>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-green-50/60 p-4 rounded-2xl border border-green-200">
+                            <div class="md:col-span-5">
+                                ${getFullPlantSVG(false)}
+                            </div>
+                            <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                ${[1, 2, 3, 4, 5, 6].map((num, idx) => `
+                                    <div class="bg-white p-2.5 rounded-xl border border-green-300">
+                                        <label class="text-xs font-bold text-green-800">Bagian Nomor ${num}:</label>
+                                        <input type="text" id="lkpd-keg1-${idx}" value="${state.lkpdData.keg1[idx]}" placeholder="Tulis nama bagian..." class="w-full mt-1 p-1.5 rounded-lg border border-slate-300 text-sm font-bold">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- C. Kegiatan 2: Melengkapi Tabel -->
+                    <div class="space-y-3">
+                        <h3 class="font-display font-bold text-lg text-sky-800">C. Kegiatan 2: Melengkapi Tabel Bagian Tumbuhan dan Fungsinya</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border-2 border-slate-300 text-sm">
+                                <thead>
+                                    <tr class="bg-sky-600 text-white font-display">
+                                        <th class="border border-slate-300 p-2.5 w-14 text-center">No</th>
+                                        <th class="border border-slate-300 p-2.5 w-1/4 text-left">Nama Bagian Tumbuhan</th>
+                                        <th class="border border-slate-300 p-2.5 text-left">Fungsi Bagian Tumbuhan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${plantPartsData.map((p, idx) => `
+                                        <tr class="bg-white">
+                                            <td class="border border-slate-300 p-2 text-center font-bold">${idx + 1}</td>
+                                            <td class="border border-slate-300 p-2 font-bold text-green-800">${p.name}</td>
+                                            <td class="border border-slate-300 p-1.5">
+                                                <input type="text" id="lkpd-keg2-${idx}" value="${state.lkpdData.keg2[idx]}" placeholder="Tuliskan fungsi ${p.name.toLowerCase()}..." class="w-full p-1.5 rounded border border-slate-200 font-semibold text-slate-800">
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- D. Kegiatan 3: Hasil Praktikum -->
+                    <div class="space-y-2">
+                        <h3 class="font-display font-bold text-lg text-teal-800">D. Kegiatan 3: Hasil Praktikum Perjalanan Air pada Tumbuhan</h3>
+                        <p class="text-xs font-semibold text-slate-600">Tuliskan hasil pengamatanmu setelah melakukan percobaan batang seledri dan pewarna makanan:</p>
+                        <textarea id="lkpd-keg3" rows="3" placeholder="Tuliskan hasil pengamatan praktikum di sini..." class="w-full p-3 rounded-2xl border-2 border-teal-300 font-semibold text-sm">${state.lkpdData.keg3}</textarea>
+                    </div>
+
+                    <!-- E. Kegiatan 4: Pertanyaan Diskusi -->
+                    <div class="space-y-3">
+                        <h3 class="font-display font-bold text-lg text-amber-800">E. Kegiatan 4: Pertanyaan Diskusi</h3>
+                        <div class="space-y-3">
+                            ${diskusiQs.map((q, idx) => `
+                                <div class="bg-amber-50/60 p-3 rounded-2xl border border-amber-200">
+                                    <p class="font-bold text-sm text-slate-800">${idx + 1}. ${q}</p>
+                                    <input type="text" id="lkpd-keg4-${idx}" value="${state.lkpdData.keg4[idx]}" placeholder="Jawabanmu..." class="w-full mt-1.5 p-2 rounded-xl border border-amber-300 text-sm font-semibold bg-white">
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- F. Kegiatan 5: Kesimpulan -->
+                    <div class="space-y-2">
+                        <h3 class="font-display font-bold text-lg text-purple-800">F. Kegiatan 5: Kesimpulan Pembelajaran</h3>
+                        <textarea id="lkpd-keg5" rows="3" placeholder="Tuliskan kesimpulan yang kamu peroleh setelah mempelajari bagian-bagian tumbuhan..." class="w-full p-3 rounded-2xl border-2 border-purple-300 font-semibold text-sm">${state.lkpdData.keg5}</textarea>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function collectLKPDValues() {
+            state.lkpdData.nama = document.getElementById('lkpd-nama').value;
+            state.lkpdData.kelas = document.getElementById('lkpd-kelas').value;
+            state.lkpdData.tanggal = document.getElementById('lkpd-tanggal').value;
+            for (let i = 0; i < 6; i++) {
+                state.lkpdData.keg1[i] = document.getElementById(`lkpd-keg1-${i}`).value;
+                state.lkpdData.keg2[i] = document.getElementById(`lkpd-keg2-${i}`).value;
+            }
+            state.lkpdData.keg3 = document.getElementById('lkpd-keg3').value;
+            for (let i = 0; i < 5; i++) {
+                state.lkpdData.keg4[i] = document.getElementById(`lkpd-keg4-${i}`).value;
+            }
+            state.lkpdData.keg5 = document.getElementById('lkpd-keg5').value;
+        }
+
+        function saveLKPD() {
+            playSound('correct');
+            collectLKPDValues();
+            try {
+                localStorage.setItem('mpi_ipas_lkpd', JSON.stringify(state.lkpdData));
+            } catch (e) {}
+            showToast('Semua jawaban LKPD berhasil disimpan!', '💾');
+            speakIndonesian('Hebat! Semua jawaban L K P D kamu sudah tersimpan.');
+        }
+
+        function printLKPD() {
+            playSound('click');
+            collectLKPDValues();
+            window.print();
+        }
+
+        // --- HALAMAN 8: MENU EVALUASI (15 SOAL: 10 PG + 5 BENAR/SALAH, SKOR 0-100) ---
+        function renderEvaluasi() {
+            // Layar Pembuka Evaluasi
+            if (!state.evalStarted) {
+                return `
+                <div class="bg-white rounded-3xl border-4 border-rose-500 p-6 md:p-10 shadow-lg max-w-3xl mx-auto text-center space-y-5">
+                    <div class="text-6xl">📝</div>
+                    <span class="bg-rose-100 text-rose-800 font-bold px-4 py-1 rounded-full text-xs">EVALUASI PEMBELAJARAN</span>
+                    <h2 class="text-3xl font-display font-bold text-rose-700">Uji Pemahaman Bagian-Bagian Tumbuhan</h2>
+                    <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 text-left space-y-2 text-sm md:text-base font-semibold text-slate-700">
+                        <p>📌 Jumlah Soal: <strong>15 Soal</strong> (10 Pilihan Ganda & 5 Benar/Salah).</p>
+                        <p>📌 Setiap jawaban benar mendapat bobot nilai yang sama (Skala 0 – 100).</p>
+                        <p>📌 Bacalah setiap soal dengan teliti sebelum memilih jawaban.</p>
+                    </div>
+                    <button onclick="startEvaluation()" class="btn-kid bg-gradient-to-r from-rose-500 to-pink-600 text-white font-display font-bold text-xl px-8 py-4 rounded-2xl">
+                        🚀 MULAI EVALUASI SEKARANG
+                    </button>
+                </div>`;
+            }
+
+            // Layar Hasil Akhir Evaluasi
+            if (state.evalIndex >= evaluationQuestions.length) {
+                const finalScore = Math.round((state.evalScore / evaluationQuestions.length) * 100);
+                let predikat = '';
+                let motivasi = '';
+                let badgeColor = '';
+
+                if (finalScore >= 85) {
+                    predikat = 'SANGAT BAIK (A)';
+                    motivasi = `Luar biasa, ${state.studentName}! Kamu sudah sangat menguasai materi bagian-bagian tumbuhan dan fungsinya. Pertahankan prestasimu!`;
+                    badgeColor = 'bg-green-100 text-green-800 border-green-400';
+                } else if (finalScore >= 70) {
+                    predikat = 'BAIK (B)';
+                    motivasi = `Bagus sekali, ${state.studentName}! Pemahamanmu sudah baik. Teruslah membaca dan berlatih agar nilaimu semakin sempurna!`;
+                    badgeColor = 'bg-sky-100 text-sky-800 border-sky-400';
+                } else {
+                    predikat = 'PERLU BIMBINGAN (C)';
+                    motivasi = `Tetap semangat, ${state.studentName}! Ayo pelajari kembali menu Materi dan Simulasi, lalu ulangi evaluasi ini. Kamu pasti bisa!`;
+                    badgeColor = 'bg-amber-100 text-amber-900 border-amber-400';
+                }
+
+                return `
+                <div class="bg-white rounded-3xl border-4 border-green-500 p-6 md:p-10 shadow-lg max-w-3xl mx-auto text-center space-y-5">
+                    <div class="text-6xl animate-bounce">🎓</div>
+                    <h2 class="text-3xl font-display font-bold text-green-800">Hasil Evaluasi Belajar</h2>
+                    <p class="font-bold text-slate-600">Peserta Didik: <span class="text-slate-900">${state.studentName}</span></p>
+
+                    <div class="bg-gradient-to-br from-green-50 to-sky-50 border-4 border-green-400 rounded-3xl p-6 max-w-md mx-auto">
+                        <p class="text-sm font-bold text-slate-600 uppercase">Nilai Akhir Kamu</p>
+                        <p class="text-6xl font-display font-bold text-green-600 my-2">${finalScore}</p>
+                        <p class="text-sm font-bold text-slate-700">Benar ${state.evalScore} dari ${evaluationQuestions.length} soal</p>
+                    </div>
+
+                    <div class="inline-block px-5 py-2 rounded-full border-2 font-display font-bold text-lg ${badgeColor}">
+                        Keterangan: ${predikat}
+                    </div>
+
+                    <p class="bg-yellow-50 border-2 border-yellow-300 p-4 rounded-2xl font-bold text-slate-700 text-sm md:text-base">
+                        💬 ${motivasi}
+                    </p>
+
+                    <div class="pt-2">
+                        <button onclick="startEvaluation()" class="btn-kid bg-amber-400 hover:bg-amber-500 text-slate-900 font-display font-bold text-lg px-7 py-3.5 rounded-2xl">
+                            🔄 ULANGI EVALUASI
+                        </button>
+                    </div>
+                </div>`;
+            }
+
+            // Layar Soal Satu per Satu
+            const qObj = evaluationQuestions[state.evalIndex];
+            const lastAns = state.evalAnswers[state.evalIndex];
+
+            return `
+            <div class="bg-white rounded-3xl border-4 border-rose-500 p-5 md:p-8 shadow-lg max-w-3xl mx-auto space-y-5">
+                <!-- Progress Header -->
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-rose-100 pb-3">
+                    <span class="bg-rose-100 text-rose-800 font-bold px-3 py-1 rounded-full text-xs">
+                        ${qObj.type === 'pg' ? 'BAGIAN A: PILIHAN GANDA' : 'BAGIAN B: BENAR ATAU SALAH'}
+                    </span>
+                    <span class="font-display font-bold text-slate-700">
+                        Soal ${state.evalIndex + 1} dari ${evaluationQuestions.length}
+                    </span>
+                </div>
+
+                <!-- Teks Pertanyaan -->
+                <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5">
+                    <p class="font-bold text-lg md:text-xl text-slate-800 leading-relaxed">${state.evalIndex + 1}. ${qObj.q}</p>
+                </div>
+
+                <!-- Pilihan Jawaban -->
+                <div class="grid grid-cols-1 ${qObj.type === 'bs' ? 'sm:grid-cols-2' : ''} gap-3">
+                    ${qObj.options.map((opt, idx) => {
+                        let btnStyle = 'bg-white hover:bg-sky-50 border-sky-300 text-slate-800';
+                        if (state.evalAnsweredCurrent) {
+                            if (idx === qObj.answer) {
+                                btnStyle = 'bg-green-500 border-green-700 text-white';
+                            } else if (idx === lastAns.chosen && idx !== qObj.answer) {
+                                btnStyle = 'bg-rose-500 border-rose-700 text-white';
+                            } else {
+                                btnStyle = 'bg-slate-100 border-slate-200 text-slate-400';
+                            }
+                        }
+                        return `
+                        <button ${state.evalAnsweredCurrent ? 'disabled' : ''} onclick="submitEvalAnswer(${idx})" class="btn-kid p-4 rounded-2xl border-2 font-bold text-left flex items-center gap-3 text-base ${btnStyle}">
+                            <span class="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center font-display shrink-0">
+                                ${qObj.type === 'pg' ? String.fromCharCode(65 + idx) : (idx === 0 ? '✓' : '✕')}
+                            </span>
+                            <span>${opt}</span>
+                        </button>`;
+                    }).join('')}
+                </div>
+
+                <!-- Umpan Balik Langsung & Pembahasan Singkat (Muncul setelah siswa menjawab) -->
+                ${state.evalAnsweredCurrent ? `
+                    <div class="p-4 rounded-2xl border-2 ${lastAns.isCorrect ? 'bg-green-50 border-green-400 text-green-900' : 'bg-amber-50 border-amber-400 text-amber-950'} space-y-2">
+                        <p class="font-display font-bold text-lg">
+                            ${lastAns.isCorrect ? '🎉 Hebat! Jawabanmu Benar!' : '💡 Kurang Tepat, Yuk Simak Pembahasannya!'}
+                        </p>
+                        <p class="text-sm font-semibold"><strong>Pembahasan:</strong> ${qObj.explanation}</p>
+                        <div class="pt-2 text-right">
+                            <button onclick="nextEvalQuestion()" class="btn-kid bg-sky-600 hover:bg-sky-700 text-white font-display font-bold px-6 py-2.5 rounded-xl">
+                                ${state.evalIndex + 1 < evaluationQuestions.length ? 'Soal Berikutnya ➡️' : 'Lihat Nilai Akhir 🏆'}
+                            </button>
+                        </div>
+                    </div>
+                ` : ''}
+            </div>`;
+        }
+
+        function startEvaluation() {
+            playSound('click');
+            state.evalStarted = true;
+            state.evalIndex = 0;
+            state.evalScore = 0;
+            state.evalAnswers = [];
+            state.evalAnsweredCurrent = false;
+            renderPage();
+            speakIndonesian('Selamat mengerjakan evaluasi. Bacalah soal nomor satu dengan teliti!');
+        }
+
+        function submitEvalAnswer(chosenIdx) {
+            if (state.evalAnsweredCurrent) return;
+            const qObj = evaluationQuestions[state.evalIndex];
+            const isCorrect = chosenIdx === qObj.answer;
+            state.evalAnsweredCurrent = true;
+            if (isCorrect) {
+                state.evalScore++;
+                playSound('correct');
+                speakIndonesian('Jawabanmu benar! Hebat!');
+            } else {
+                playSound('wrong');
+                speakIndonesian('Jawaban kurang tepat, perhatikan pembahasannya ya!');
+            }
+            state.evalAnswers[state.evalIndex] = { chosen: chosenIdx, isCorrect };
+            renderPage();
+        }
+
+        function nextEvalQuestion() {
+            playSound('click');
+            state.evalIndex++;
+            state.evalAnsweredCurrent = false;
+            renderPage();
+            if (state.evalIndex >= evaluationQuestions.length) {
+                const finalScore = Math.round((state.evalScore / evaluationQuestions.length) * 100);
+                speakIndonesian(`Evaluasi selesai! Nilai akhir kamu adalah ${finalScore}.`);
+            }
+        }
+
+        // --- HALAMAN 9: MENU PENGEMBANG ---
+        function renderPengembang() {
+            return `
+            <div class="bg-white rounded-3xl border-4 border-green-600 p-6 md:p-10 shadow-lg max-w-3xl mx-auto">
+                <div class="text-center border-b-2 border-green-100 pb-5">
+                    <span class="bg-green-100 text-green-800 font-bold px-4 py-1 rounded-full text-xs">PROFIL PENGEMBANG MEDIA</span>
+                    <h2 class="text-3xl font-display font-bold text-green-800 mt-2">👩‍🏫 Tentang Pengembang</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-6">
+                    <!-- Avatar Ilustrasi Guru -->
+                    <div class="md:col-span-4 text-center">
+                        <div class="w-36 h-36 mx-auto rounded-full bg-gradient-to-br from-green-400 to-sky-500 p-1.5 shadow-lg">
+                            <div class="w-full h-full rounded-full bg-amber-50 flex items-center justify-center text-6xl">
+                                👩‍🏫
+                            </div>
+                        </div>
+                        <p class="mt-3 font-display font-bold text-green-700 text-lg">Siti Saftiana, S.H.</p>
+                        <p class="text-xs font-bold text-slate-500">Guru Sekolah Dasar</p>
+                    </div>
+
+                    <!-- Tabel Identitas Lengkap -->
+                    <div class="md:col-span-8 bg-green-50/70 border-2 border-green-200 rounded-2xl p-5 space-y-2.5 text-sm md:text-base">
+                        <div class="flex justify-between border-b border-green-200 pb-1.5">
+                            <span class="font-bold text-slate-600">Nama Pengembang</span>
+                            <span class="font-extrabold text-slate-900">Siti Saftiana, S.H.</span>
+                        </div>
+                        <div class="flex justify-between border-b border-green-200 pb-1.5">
+                            <span class="font-bold text-slate-600">Profesi</span>
+                            <span class="font-extrabold text-slate-900">Guru Sekolah Dasar</span>
+                        </div>
+                        <div class="flex justify-between border-b border-green-200 pb-1.5">
+                            <span class="font-bold text-slate-600">Instansi</span>
+                            <span class="font-extrabold text-slate-900">SD Negeri Way Kalam</span>
+                        </div>
+                        <div class="flex justify-between border-b border-green-200 pb-1.5">
+                            <span class="font-bold text-slate-600">Mata Pelajaran</span>
+                            <span class="font-extrabold text-slate-900">IPAS</span>
+                        </div>
+                        <div class="flex justify-between border-b border-green-200 pb-1.5">
+                            <span class="font-bold text-slate-600">Kelas / Fase</span>
+                            <span class="font-extrabold text-slate-900">IV (Empat) / Fase B</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="font-bold text-slate-600">Materi Pokok</span>
+                            <span class="font-extrabold text-green-700 text-right">Bagian-Bagian Tumbuhan dan Fungsinya</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-5 text-center space-y-2">
+                    <p class="font-bold text-sky-950 text-sm md:text-base leading-relaxed">
+                        "Media Pembelajaran Interaktif (MPI) <strong>Petualangan Mengenal Bagian-Bagian Tumbuhan</strong> ini dikembangkan untuk mendukung pembelajaran IPAS di Sekolah Dasar agar lebih interaktif, kreatif, bermakna, dan menyenangkan bagi seluruh peserta didik."
+                    </p>
+                </div>
+            </div>`;
+        }
+
+        // Inisialisasi aplikasi saat halaman dimuat
+        window.onload = function() {
+            renderPage();
+        };
+    </script>
+</body>
+</html>
